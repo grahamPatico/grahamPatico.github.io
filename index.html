@@ -336,16 +336,35 @@
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 32px;
-    align-items: end;
+    gap: 40px;
+    align-items: center;
   }
   .shot {
+    position: relative;
     aspect-ratio: 16 / 10;
     border: 1px solid var(--line);
     background: var(--panel);
     overflow: hidden;
   }
   .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .shot-link { display: block; height: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot-link img { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .case:hover .shot-link img { transform: scale(1.03); }
+  }
+  /* project status, pinned to the photo's corner */
+  .badge {
+    position: absolute; top: 14px; left: 14px; z-index: 1;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px 5px 9px;
+    background: var(--paper); color: var(--ink);
+    border: 1px solid var(--ink);
+    font-size: 0.8rem; font-weight: 500; line-height: 1.2;
+    pointer-events: none;
+  }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--edge); }
+  .badge.live::before { background: #2FA866; }
+  .badge.design::before { background: var(--copper); }
   .shot.shot-info {   /* app facts where a picture will go */
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -371,7 +390,11 @@
   .case-text { padding-top: 16px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
   .case:not(.case-lead) .case-links { margin-top: auto; padding-top: 12px; }
   .case-lead .case-text { padding-top: 0; }
-  .case h3 { font-family: var(--cond); font-weight: 600; font-size: 1.55rem; line-height: 1.15; }
+  .case h3 { font-family: var(--cond); font-weight: 600; font-size: 1.8rem; line-height: 1.1; letter-spacing: -0.01em; }
+  .case h3 a { color: inherit; text-decoration: none; }
+  .case h3 a:hover { color: var(--mask); text-decoration: underline; text-decoration-thickness: 2px; }
+  .case-lead h3 { font-size: 2.4rem; line-height: 1.02; }
+  .case-lead .case-text > p { font-size: 1.05rem; }
   .kind { font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 4px; }
   .case-text > p { font-size: 0.98rem; color: var(--ink-soft); margin-top: 8px; max-width: 46ch; }
   .case-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.94rem; }
@@ -522,6 +545,8 @@
     .feature-card h2 { font-size: 1.8rem; }
     .case-lead { grid-template-columns: 1fr; gap: 0; }
     .case-lead .case-text { padding-top: 16px; }
+    .case h3 { font-size: 1.6rem; }
+    .case-lead h3 { font-size: 1.9rem; }
     .row { grid-template-columns: 20px 40px minmax(0, 1fr); gap: 6px 10px; padding: 18px 4px; }
     .row h3 { grid-column: 1 / -1; grid-row: 2; }
     .row .go, .row .st { grid-column: 3; grid-row: 1; }
@@ -621,10 +646,10 @@
     <div class="work">
 
       <article class="case case-lead">
-        <div class="shot"><img id="platform-shot" src="img/platform-1400.webp" srcset="img/platform-480.webp 480w, img/platform-800.webp 800w, img/platform-1400.webp 1400w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(66.67vw - 53.33px), 694px" decoding="async" loading="lazy" width="1400" height="875" alt="OcuTrap web app showing a grid of traps with wildlife photos, beside the mobile app showing a captured raccoon"></div>
+        <div class="shot"><span class="badge live">Live</span><a class="shot-link" href="https://ocutrap.com" tabindex="-1" aria-hidden="true"><img id="platform-shot" src="img/platform-1400.webp" srcset="img/platform-480.webp 480w, img/platform-800.webp 800w, img/platform-1400.webp 1400w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(66.67vw - 53.33px), 694px" decoding="async" loading="lazy" width="1400" height="875" alt="OcuTrap web app showing a grid of traps with wildlife photos, beside the mobile app showing a captured raccoon"></a></div>
         <div class="case-text">
           <p class="kind">OcuTrap</p>
-          <h3>OcuTrap platform</h3>
+          <h3><a href="https://ocutrap.com">OcuTrap platform</a></h3>
           <p>Real-time web and mobile app on Convex. Fleet ops, analytics, billing, storefront.</p>
           <ul class="layers" data-layers="cloud app" aria-label="Layers"></ul>
           <div class="views" role="group" aria-label="Platform screens">
@@ -639,10 +664,10 @@
 
 
       <article class="case w7">
-        <div class="shot"><img src="img/fabware-1280.webp" srcset="img/fabware-480.webp 480w, img/fabware-800.webp 800w, img/fabware-1280.webp 1280w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1280" height="800" loading="lazy" alt="Fabware home page: describe the part, get the DXF, the BOM, and the order link"></div>
+        <div class="shot"><span class="badge live">Live</span><a class="shot-link" href="https://fab-ware.com" tabindex="-1" aria-hidden="true"><img src="img/fabware-1280.webp" srcset="img/fabware-480.webp 480w, img/fabware-800.webp 800w, img/fabware-1280.webp 1280w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1280" height="800" loading="lazy" alt="Fabware home page: describe the part, get the DXF, the BOM, and the order link"></a></div>
         <div class="case-text">
           <p class="kind">Side project</p>
-          <h3>Fabware</h3>
+          <h3><a href="https://fab-ware.com">Fabware</a></h3>
           <p>Describe a part, get a manufacturable DXF + McMaster-Carr BOM.</p>
           <ul class="layers" data-layers="cloud app" aria-label="Layers"></ul>
           <p class="case-links"><a href="https://fab-ware.com">fab-ware.com</a><a href="https://github.com/grahamPatico/fabware">GitHub</a></p>
@@ -652,7 +677,7 @@
       <article class="case w5">
         <!-- TODO (Graham): add OcuGate images (product photos, app screens). Then replace this info tile
              with <div class="shot"><img ...></div> like the cards above. -->
-        <div class="shot shot-info">
+        <div class="shot shot-info"><span class="badge live">On the App Store</span>
           <img src="img/ocugate-icon-168.webp" srcset="img/ocugate-icon-168.webp 168w" sizes="84px" decoding="async" width="168" height="168" loading="lazy" alt="OcuGate app icon: a gate under a cellular signal">
           <div>
             <strong>OcuGate for iPhone</strong>
@@ -667,7 +692,7 @@
         </div>
         <div class="case-text">
           <p class="kind">OcuGate</p>
-          <h3>OcuGate app</h3>
+          <h3><a href="https://apps.apple.com/us/app/ocugate/id1571187146">OcuGate app</a></h3>
           <p>Cellular gate controller with an iPhone app. Open, close and share access from anywhere there is cell signal. On the App Store since 2023.</p>
           <ul class="layers" data-layers="fw radio app" aria-label="Layers"></ul>
           <p class="case-links"><a href="https://apps.apple.com/us/app/ocugate/id1571187146">App Store</a><a href="https://ocugate.com">ocugate.com</a></p>
@@ -675,17 +700,17 @@
       </article>
 
       <article class="case w5">
-        <div class="shot"><img src="img/tailsafe-1400.webp" srcset="img/tailsafe-480.webp 480w, img/tailsafe-800.webp 800w, img/tailsafe-1400.webp 1400w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1400" height="875" loading="lazy" alt="Two TailSafe rear bike lights glowing red in the dark"></div>
+        <div class="shot"><span class="badge design">In design</span><a class="shot-link" href="https://tailsafe.vercel.app" tabindex="-1" aria-hidden="true"><img src="img/tailsafe-1400.webp" srcset="img/tailsafe-480.webp 480w, img/tailsafe-800.webp 800w, img/tailsafe-1400.webp 1400w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1400" height="875" loading="lazy" alt="Two TailSafe rear bike lights glowing red in the dark"></a></div>
         <div class="case-text">
           <p class="kind">Side project</p>
-          <h3>TailSafe</h3>
+          <h3><a href="https://tailsafe.vercel.app">TailSafe</a></h3>
           <p>Rear bike light with GPS and a cellular tracker inside. Production design and first prototype board done, nothing built yet.</p>
           <ul class="layers" data-layers="mech board fw radio" aria-label="Layers"></ul>
           <p class="case-links"><a href="https://tailsafe.vercel.app">tailsafe.vercel.app</a></p>
         </div>
       </article>
       <article class="case w7">
-        <div class="shot"><img src="img/quad-flight-1222.webp" srcset="img/quad-flight-480.webp 480w, img/quad-flight-800.webp 800w, img/quad-flight-1222.webp 1222w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1222" height="763" loading="lazy" alt="Research quadcopter hovering against a blue sky"></div>
+        <div class="shot"><span class="badge">Research, 2023</span><img src="img/quad-flight-1222.webp" srcset="img/quad-flight-480.webp 480w, img/quad-flight-800.webp 800w, img/quad-flight-1222.webp 1222w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1222" height="763" loading="lazy" alt="Research quadcopter hovering against a blue sky"></div>
         <div class="case-text">
           <p class="kind">Texas A&amp;M, master's research</p>
           <h3>Helium-assisted quadcopter</h3>
@@ -694,7 +719,7 @@
         </div>
       </article>
       <article class="case case-lead flip">
-        <div class="shot"><img src="img/golf-stress-800.webp" srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="800" height="500" loading="lazy" alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red"></div>
+        <div class="shot"><span class="badge">Senior project, 2016</span><img src="img/golf-stress-800.webp" srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="800" height="500" loading="lazy" alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red"></div>
         <div class="case-text">
           <p class="kind">High school senior project</p>
           <h3>Golf course drone imaging</h3>
