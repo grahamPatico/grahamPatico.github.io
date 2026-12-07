@@ -107,7 +107,7 @@
   .hero-actions { margin-top: 22px; }
   .work-link { display: inline-block; padding: 9px 16px; background: var(--mask); color: white; text-decoration: none; font-weight: 500; }
   .work-link:hover { background: var(--ink); color: white; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
   /* ---- top bar ---- */
   .top {
@@ -299,9 +299,20 @@
     align-items: center;
     padding: 24px 28px;
   }
-  .shot.shot-info img { width: 84px; height: 84px; border-radius: 19px; border: 1px solid var(--line); }
-  .shot-info strong { display: block; font-family: var(--cond); font-weight: 600; font-size: 1.08rem; margin-bottom: 2px; }
-  .shot-info ul { list-style: none; font-size: 0.85rem; line-height: 1.5; color: var(--ink-soft); }
+  .shot.shot-info {
+    background-color: var(--mask);
+    border-color: var(--mask);
+    color: var(--paper);
+    background-image: radial-gradient(circle, rgba(227, 193, 111, 0.28) 1.6px, transparent 2px);
+    background-size: 22px 22px;
+    gap: 32px;
+    padding: 28px 40px;
+  }
+  .shot.shot-info img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 0 0 1px rgba(246, 247, 244, 0.25); }
+  .shot-info strong { display: block; font-family: var(--cond); font-weight: 600; font-size: 1.35rem; margin-bottom: 6px; }
+  .shot-info ul { list-style: none; font-size: 0.95rem; line-height: 1.65; color: rgba(246, 247, 244, 0.82); }
+  .shot-info li { position: relative; padding-left: 16px; }
+  .shot-info li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--pad); }
   .case:not(.case-lead) { display: flex; flex-direction: column; }
   .case-text { padding-top: 16px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
   .case:not(.case-lead) .case-links { margin-top: auto; padding-top: 12px; }
@@ -320,6 +331,18 @@
   }
   .views button:hover { border-color: var(--ink); }
   .views button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  /* ---- layer swatches: the hero's plate textures, carried down the page ---- */
+  .layers { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.84rem; color: var(--ink-soft); }
+  .layers > * { display: inline-flex; align-items: center; gap: 6px; list-style: none; }
+  .sw { width: 13px; height: 13px; flex: none; border: 1.5px solid var(--ink); background-color: var(--panel); transform: scaleY(0.6) rotate(45deg); }
+  .sw-app { background-image: linear-gradient(var(--edge) 1px, transparent 1px), linear-gradient(90deg, var(--edge) 1px, transparent 1px); background-size: 4px 4px; }
+  .sw-cloud { background-image: radial-gradient(circle, var(--ink-soft) 0.8px, transparent 1.1px); background-size: 3.5px 3.5px; }
+  .sw-radio { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 2px, var(--ink-soft) 2px 3px); }
+  .sw-fw { background-image: repeating-linear-gradient(0deg, transparent 0 2px, var(--ink-soft) 2px 3px); }
+  .sw-board { background-color: var(--mask); background-image: radial-gradient(circle, var(--pad) 1px, transparent 1.4px); background-size: 5px 5px; }
+  .sw-mech { background-image: repeating-linear-gradient(90deg, transparent 0 2px, var(--edge) 2px 3px); }
+  .case .layers { margin-top: 12px; }
 
   /* ---- build log ---- */
   .filters { display: flex; flex-wrap: wrap; gap: 12px 34px; margin-bottom: 16px; }
@@ -367,6 +390,29 @@
   .tools-table dd { color: var(--ink-soft); }
 
   /* ---- contact ---- */
+  .board-panel {
+    position: relative;
+    padding: 64px 64px 56px;
+    background-color: var(--mask);
+    color: var(--paper);
+    border-bottom: 10px solid var(--fr4);
+    /* four plated mounting holes, one per corner */
+    background-image:
+      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px),
+      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px),
+      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px),
+      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px);
+    background-size: 24px 24px;
+    background-repeat: no-repeat;
+    background-position: 14px 14px, calc(100% - 14px) 14px, 14px calc(100% - 14px), calc(100% - 14px) calc(100% - 14px);
+  }
+  .board-panel .lead { font-size: 1.2rem; max-width: 40ch; margin-bottom: 18px; color: rgba(246, 247, 244, 0.85); }
+  .board-panel a { color: var(--pad); }
+  .board-panel a:hover { color: var(--paper); }
+  .board-panel a:focus-visible { outline-color: var(--pad); }
+  .board-panel .mail { color: var(--paper); text-decoration-color: var(--pad); }
+  .board-panel .mail:hover { color: var(--pad); }
+  .silk { position: absolute; right: 64px; bottom: 22px; font-family: var(--mono); font-size: 0.75rem; color: rgba(246, 247, 244, 0.55); }
   .mail {
     display: inline-block;
     font-family: var(--cond);
@@ -420,6 +466,13 @@
     .about-body { grid-column: 1; }
     .about-body > p { font-size: 1.1rem; }
     .tools-table > div { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (max-width: 720px) {
+    .board-panel { padding: 48px 24px 56px; }
+    .silk { right: 50px; bottom: 18px; }
+    .shot.shot-info { padding: 24px; }
+    .shot.shot-info img { width: 72px; height: 72px; border-radius: 16px; }
+    .shot-info ul { font-size: 0.88rem; line-height: 1.5; }
   }
   @media (max-width: 360px) {
     .wrap { padding: 0 16px; }
@@ -494,6 +547,7 @@
           <p class="kind">OcuTrap</p>
           <h3>OcuTrap platform</h3>
           <p>Real-time web and mobile app on Convex. Fleet ops, analytics, billing, storefront.</p>
+          <ul class="layers" data-layers="cloud app" aria-label="Layers"></ul>
           <div class="views" role="group" aria-label="Platform screens">
             <button type="button" aria-pressed="true" data-shot="img/platform-1400.webp" data-srcset="img/platform-480.webp 480w, img/platform-800.webp 800w, img/platform-1400.webp 1400w" data-width="1400" data-height="875" data-alt="OcuTrap web app showing a grid of traps with wildlife photos, beside the mobile app showing a captured raccoon">Overview</button>
             <button type="button" aria-pressed="false" data-shot="img/11-trap-detail-1200.webp" data-srcset="img/11-trap-detail-480.webp 480w, img/11-trap-detail-800.webp 800w, img/11-trap-detail-1200.webp 1200w" data-width="1200" data-height="750" data-alt="Trap detail screen with latest image, arm mode and door controls">Trap detail</button>
@@ -510,6 +564,7 @@
           <p class="kind">OcuTrap</p>
           <h3>R1, production trap</h3>
           <p>Custom PCB, motorized door, ToF capture detection, OTA fleet updates. Ships today.</p>
+          <ul class="layers" data-layers="mech board fw radio" aria-label="Layers"></ul>
           <p class="case-links"><a href="https://ocutrap.com">ocutrap.com</a></p>
         </div>
       </article>
@@ -520,6 +575,7 @@
           <p class="kind">Side project</p>
           <h3>Fabware</h3>
           <p>Describe a part, get a manufacturable DXF + McMaster-Carr BOM.</p>
+          <ul class="layers" data-layers="cloud app" aria-label="Layers"></ul>
           <p class="case-links"><a href="https://fab-ware.com">fab-ware.com</a><a href="https://github.com/grahamPatico/fabware">GitHub</a></p>
         </div>
       </article>
@@ -544,6 +600,7 @@
           <p class="kind">OcuGate</p>
           <h3>OcuGate app</h3>
           <p>Cellular gate controller with an iPhone app. Open, close and share access from anywhere there is cell signal. On the App Store since 2023.</p>
+          <ul class="layers" data-layers="fw radio app" aria-label="Layers"></ul>
           <p class="case-links"><a href="https://apps.apple.com/us/app/ocugate/id1571187146">App Store</a><a href="https://ocugate.com">ocugate.com</a></p>
         </div>
       </article>
@@ -554,6 +611,7 @@
           <p class="kind">Side project</p>
           <h3>TailSafe</h3>
           <p>Rear bike light with GPS and a cellular tracker inside. Production design and first prototype board done, nothing built yet.</p>
+          <ul class="layers" data-layers="mech board fw radio" aria-label="Layers"></ul>
           <p class="case-links"><a href="https://tailsafe.vercel.app">tailsafe.vercel.app</a></p>
         </div>
       </article>
@@ -563,6 +621,7 @@
           <p class="kind">Texas A&amp;M, master's research</p>
           <h3>Helium-assisted quadcopter</h3>
           <p>Added helium lift to a quadcopter to make it more stable in flight. Tested materials, balloon shapes and flight performance. MS Engineering Technology, Mechatronics and IoT, 2023.</p>
+          <ul class="layers" data-layers="mech" aria-label="Layers"></ul>
         </div>
       </article>
       <article class="case">
@@ -756,12 +815,16 @@
 
   <section class="sec" id="contact">
     <div class="sec-head"><h2>Contact</h2></div>
-    <a class="mail" href="mailto:grahampatterson14@gmail.com">grahampatterson14@gmail.com</a>
-    <p class="elsewhere">
-      <a href="https://github.com/grahamPatico">GitHub</a>
-      <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn</a>
-      <a href="https://ocutrap.com">ocutrap.com</a>
-    </p>
+    <div class="board-panel">
+      <p class="lead">Building connected hardware, or need someone who can take one from board to app? Email me.</p>
+      <a class="mail" href="mailto:grahampatterson14@gmail.com">grahampatterson14@gmail.com</a>
+      <p class="elsewhere">
+        <a href="https://github.com/grahamPatico">GitHub</a>
+        <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn</a>
+        <a href="https://ocutrap.com">ocutrap.com</a>
+      </p>
+      <p class="silk" aria-hidden="true">GP-01 REV S</p>
+    </div>
   </section>
   </main>
 
@@ -777,6 +840,14 @@
     const empty = document.getElementById("log-empty");
     const state = { kind: "all", layer: "any" };
     const layersOf = (li) => li.dataset.layers.split(" ").filter(Boolean);
+
+    const NAMES = { app: "App", cloud: "Cloud", radio: "Radio", fw: "Firmware", board: "Board", mech: "Mechanical" };
+    const swatches = (keys, tag = "li") => keys.map((k) => `<${tag}><span class="sw sw-${k}" aria-hidden="true"></span>${NAMES[k]}</${tag}>`).join("");
+    for (const ul of document.querySelectorAll(".case .layers")) ul.innerHTML = swatches(ul.dataset.layers.split(" "));
+    for (const li of rows) {
+      const lay = li.querySelector(".lay");
+      if (lay && layersOf(li).length) lay.innerHTML = `<span class="layers">${swatches(layersOf(li), "span")}</span>`;
+    }
 
     // parts list quantities come from the log itself, so they cannot drift
     for (const el of document.querySelectorAll("[data-count]")) {
