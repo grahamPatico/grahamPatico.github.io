@@ -104,8 +104,9 @@
   .skip-link { position: absolute; top: 8px; left: 24px; z-index: 20; padding: 10px 16px; background: var(--paper); transform: translateY(-200%); }
   .skip-link:focus { transform: translateY(0); }
   #main:focus, #log-heading:focus { outline: 2px solid var(--copper-ink); outline-offset: 6px; }
-  .hero-actions { margin-top: 22px; }
-  .work-link { display: inline-block; padding: 9px 16px; background: var(--mask); color: white; text-decoration: none; font-weight: 500; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 30px; }
+  .ghost-link { font-weight: 500; }
+  .work-link { display: inline-block; padding: 13px 22px; background: var(--mask); color: white; text-decoration: none; font-weight: 500; }
   .work-link:hover { background: var(--ink); color: white; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
@@ -137,8 +138,17 @@
     letter-spacing: -0.025em;
   }
   .hero h1 span { display: block; }
-  .lede { font-size: 1.3rem; line-height: 1.42; max-width: 27ch; margin-top: 26px; }
-  .reach { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 0.98rem; }
+  .lede { font-size: 1.42rem; line-height: 1.38; max-width: 25ch; margin-top: 28px; }
+  /* status line: one green LED, the only looping motion on the page */
+  .now {
+    display: flex; gap: 12px; align-items: baseline;
+    max-width: 40ch; margin-top: 24px; padding: 12px 16px;
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--mask);
+    font-size: 0.95rem; line-height: 1.45; color: var(--ink-soft);
+  }
+  .now strong { color: var(--ink); font-weight: 600; }
+  .led { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #2FA866; box-shadow: 0 0 0 3px rgba(47, 168, 102, 0.18); translate: 0 -1px; }
+  .reach { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 0.95rem; }
 
   /* ---- the stack: six plates, a parts list ---- */
   .stack { display: grid; grid-template-columns: calc(var(--s) * 1.5) minmax(0, 1fr); }
@@ -160,7 +170,20 @@
       1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side),
       5px 5px 0 var(--side), 6px 6px 0 var(--side), 7px 7px 0 var(--side), 8px 8px 0 var(--side),
       9px 9px 0 var(--side), 10px 10px 0 var(--side), 11px 11px 0 var(--side), 13px 13px 0 var(--ink);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, top 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+  }
+  .plate.peek { top: calc(var(--i) * var(--gap) - 14px); --side: var(--copper); border-color: var(--copper-ink); background-color: #FBEFE6; }
+  .p-board.peek { background-color: var(--mask); }
+  /* a faint board-grid behind the stack, fading out at the edges */
+  .stack { position: relative; }
+  .stack::before {
+    content: ""; position: absolute; inset: -40px -24px -24px -40px; z-index: -1;
+    background-image: radial-gradient(circle, var(--edge) 1px, transparent 1.4px);
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 30% 50%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 60% 60% at 30% 50%, #000 30%, transparent 75%);
+    opacity: 0.7;
   }
   .p-app {
     background-image:
@@ -224,7 +247,9 @@
     width: 35px;
     border-top: 1px solid var(--ink-soft);
   }
-  .parts button:hover { background: var(--panel); }
+  .parts button:hover, .parts button.peek { background: var(--panel); }
+  .parts button.peek .no { border-color: var(--copper-ink); color: var(--copper-ink); }
+  .parts button.peek::before { border-top-color: var(--copper-ink); }
   .parts .no {
     width: 24px;
     height: 24px;
@@ -241,7 +266,7 @@
   .parts .nm { display: block; font-family: var(--cond); font-weight: 600; font-size: 1.12rem; }
   .parts .tools {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--ink-soft);
     white-space: nowrap;
     overflow: hidden;
@@ -254,6 +279,8 @@
   .stack-hint { padding: 14px 10px 0 68px; font-size: 0.85rem; color: var(--ink-soft); }
 
   @media (prefers-reduced-motion: no-preference) {
+    .led { animation: blink 2.4s ease-in-out infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     /* the one load moment: the stack assembles from the bottom plate up */
     .plate { animation: settle 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc((5 - var(--i)) * 85ms + 120ms); }
     .parts li { animation: appear 0.4s ease both; animation-delay: calc((5 - var(--i)) * 85ms + 420ms); }
@@ -468,6 +495,8 @@
   @media (max-width: 720px) {
     .top nav { gap: 18px; font-size: 0.92rem; }
     .hero { padding-top: 24px; }
+    .lede { font-size: 1.25rem; }
+    .stack::before { display: none; }
     :root { --s: 96px; --gap: 44px; }
     .hero { gap: 28px; padding-bottom: 48px; }
     .stack { grid-template-columns: calc(var(--s) * 1.5) minmax(0, 1fr); }
@@ -537,10 +566,13 @@
   <section class="hero">
     <div>
       <h1><span>Graham</span><span>Patterson</span></h1>
-      <p class="lede">Founder of OcuTrap. I build connected hardware, firmware and software. Circuit board to app.</p>
-      <p class="hero-actions"><a class="work-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a></p>
+      <p class="lede">I design connected hardware end to end: the circuit board, the firmware, the radio, the cloud and the app. Founder of <a href="https://ocutrap.com">OcuTrap</a>.</p>
+      <p class="now"><span class="led" aria-hidden="true"></span><span><strong>On the bench now:</strong> X1, OcuTrap's next-generation board with a new radio design.</span></p>
+      <p class="hero-actions">
+        <a class="work-link" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+        <a class="ghost-link" href="#contact">Get in touch</a>
+      </p>
       <p class="reach">
-        <a href="mailto:grahampatterson14@gmail.com">grahampatterson14@gmail.com</a>
         <a href="https://github.com/grahamPatico">GitHub</a>
         <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn</a>
       </p>
@@ -940,6 +972,21 @@
       state.kind = "all"; state.layer = "any"; apply();
       document.querySelector('[data-set-kind="all"]').focus({ preventScroll: true });
     });
+
+    // hovering or focusing a layer lifts its plate; hovering a plate lights its row; clicking a plate filters
+    const partBtn = (layer) => document.querySelector(`.parts [data-set-layer="${layer}"]`);
+    const plateEl = (layer) => document.querySelector(`.plate[data-layer="${layer}"]`);
+    const peek = (layer, on) => { plateEl(layer)?.classList.toggle("peek", on); partBtn(layer)?.classList.toggle("peek", on); };
+    for (const b of document.querySelectorAll(".parts [data-set-layer]")) {
+      const l = b.dataset.setLayer;
+      for (const [ev, on] of [["mouseenter", true], ["mouseleave", false], ["focus", true], ["blur", false]]) b.addEventListener(ev, () => peek(l, on));
+    }
+    for (const p of document.querySelectorAll(".plate")) {
+      const l = p.dataset.layer;
+      p.addEventListener("mouseenter", () => peek(l, true));
+      p.addEventListener("mouseleave", () => peek(l, false));
+      p.addEventListener("click", () => partBtn(l)?.click());
+    }
 
     // screen switchers: each .views group swaps the image in its own card
     for (const group of document.querySelectorAll(".views")) {
