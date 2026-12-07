@@ -276,8 +276,35 @@
   .sec h2 { font-family: var(--cond); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.01em; line-height: 1.1; }
   .sec-note { font-size: 0.92rem; color: var(--ink-soft); }
 
-  /* ---- selected work ---- */
-  .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 32px; }
+  /* ---- R1 feature band: the one big photograph ---- */
+  .feature { position: relative; margin-bottom: 92px; background: var(--ink); }
+  .feature-img { width: 100%; height: clamp(420px, 46vw, 580px); object-fit: cover; object-position: 50% 58%; }
+  .feature-card {
+    position: absolute;
+    left: 32px;
+    bottom: 32px;
+    width: min(420px, calc(100% - 64px));
+    padding: 26px 28px 24px;
+    background: var(--mask);
+    color: var(--paper);
+    border-bottom: 6px solid var(--fr4);
+  }
+  .feature-card .kind { color: rgba(246, 247, 244, 0.75); }
+  .feature-card h2 { font-family: var(--cond); font-weight: 700; font-size: 2.3rem; line-height: 1.02; letter-spacing: -0.015em; }
+  .feature-card > p { margin-top: 10px; font-size: 1rem; color: rgba(246, 247, 244, 0.88); }
+  .feature-card .layers { margin-top: 14px; color: rgba(246, 247, 244, 0.85); }
+  .feature-card .sw { border-color: var(--paper); }
+  .feature-card .case-links a { color: var(--pad); }
+  .feature-card .case-links a:hover { color: var(--paper); }
+  .feature-card a:focus-visible { outline-color: var(--pad); }
+
+  /* ---- selected work: 12 columns, rows alternate 7/5 and 5/7 ---- */
+  .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 32px; }
+  .case.w7 { grid-column: span 7; }
+  .case.w5 { grid-column: span 5; }
+  .case.w5 .shot { aspect-ratio: 8 / 7; }   /* matches a 7-col 16:10 shot's height */
+  .case-lead.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .case-lead.flip .shot { order: 2; }
   .case-lead {
     grid-column: 1 / -1;
     display: grid;
@@ -433,6 +460,7 @@
     .hero { grid-template-columns: 1fr; gap: 44px; padding-bottom: 72px; }
     .lede { max-width: 34ch; }
     .work { gap: 44px 24px; }
+    .feature-card h2 { font-size: 2rem; }
     .row { grid-template-columns: 22px 46px 180px minmax(0, 1fr) 98px; }
     .row .lay { grid-column: 4; grid-row: 2; }
     .row .go, .row .st { grid-column: 5; grid-row: 1; }
@@ -455,6 +483,14 @@
     .shot.shot-info { gap: 16px; padding: 20px; min-height: 220px; aspect-ratio: auto; }
     .sec { padding-bottom: 68px; }
     .work { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .case.w7, .case.w5 { grid-column: auto; }
+    .case.w5 .shot { aspect-ratio: 16 / 10; }
+    .case-lead.flip { grid-template-columns: 1fr; }
+    .case-lead.flip .shot { order: 0; }
+    .feature { margin: 0 -24px 68px; }
+    .feature-img { height: 300px; }
+    .feature-card { position: static; width: auto; padding: 24px; }
+    .feature-card h2 { font-size: 1.8rem; }
     .case-lead { grid-template-columns: 1fr; gap: 0; }
     .case-lead .case-text { padding-top: 16px; }
     .row { grid-template-columns: 20px 40px minmax(0, 1fr); gap: 6px 10px; padding: 18px 4px; }
@@ -534,6 +570,17 @@
     </div>
   </section>
 
+  <section class="feature" aria-labelledby="r1-heading">
+    <img class="feature-img" src="img/r1-open-1200.webp" srcset="img/r1-open-480.webp 480w, img/r1-open-800.webp 800w, img/r1-open-1200.webp 1200w" sizes="(max-width: 720px) 100vw, (max-width: 1200px) calc(100vw - 48px), 1152px" decoding="async" width="1200" height="624" alt="OcuTrap R1 on a cage trap, enclosure open, showing the control board, status LEDs and battery">
+    <div class="feature-card">
+      <p class="kind">OcuTrap</p>
+      <h2 id="r1-heading">R1, production trap</h2>
+      <p>Custom PCB, motorized door, ToF capture detection, OTA fleet updates. Ships today.</p>
+      <ul class="layers" data-layers="mech board fw radio" aria-label="Layers"></ul>
+      <p class="case-links"><a href="https://ocutrap.com">ocutrap.com</a></p>
+    </div>
+  </section>
+
   <section class="sec" id="work">
     <div class="sec-head">
       <h2>Selected work</h2>
@@ -558,18 +605,8 @@
         </div>
       </article>
 
-      <article class="case">
-        <div class="shot"><img src="img/r1-open-1200.webp" srcset="img/r1-open-480.webp 480w, img/r1-open-800.webp 800w, img/r1-open-1200.webp 1200w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1200" height="624" loading="lazy" alt="OcuTrap R1 on a cage trap, enclosure open, showing the control board, status LEDs and battery"></div>
-        <div class="case-text">
-          <p class="kind">OcuTrap</p>
-          <h3>R1, production trap</h3>
-          <p>Custom PCB, motorized door, ToF capture detection, OTA fleet updates. Ships today.</p>
-          <ul class="layers" data-layers="mech board fw radio" aria-label="Layers"></ul>
-          <p class="case-links"><a href="https://ocutrap.com">ocutrap.com</a></p>
-        </div>
-      </article>
 
-      <article class="case">
+      <article class="case w7">
         <div class="shot"><img src="img/fabware-1280.webp" srcset="img/fabware-480.webp 480w, img/fabware-800.webp 800w, img/fabware-1280.webp 1280w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1280" height="800" loading="lazy" alt="Fabware home page: describe the part, get the DXF, the BOM, and the order link"></div>
         <div class="case-text">
           <p class="kind">Side project</p>
@@ -580,7 +617,7 @@
         </div>
       </article>
 
-      <article class="case">
+      <article class="case w5">
         <!-- TODO (Graham): add OcuGate images (product photos, app screens). Then replace this info tile
              with <div class="shot"><img ...></div> like the cards above. -->
         <div class="shot shot-info">
@@ -605,7 +642,7 @@
         </div>
       </article>
 
-      <article class="case">
+      <article class="case w5">
         <div class="shot"><img src="img/tailsafe-1400.webp" srcset="img/tailsafe-480.webp 480w, img/tailsafe-800.webp 800w, img/tailsafe-1400.webp 1400w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1400" height="875" loading="lazy" alt="Two TailSafe rear bike lights glowing red in the dark"></div>
         <div class="case-text">
           <p class="kind">Side project</p>
@@ -615,7 +652,7 @@
           <p class="case-links"><a href="https://tailsafe.vercel.app">tailsafe.vercel.app</a></p>
         </div>
       </article>
-      <article class="case">
+      <article class="case w7">
         <div class="shot"><img src="img/quad-flight-1222.webp" srcset="img/quad-flight-480.webp 480w, img/quad-flight-800.webp 800w, img/quad-flight-1222.webp 1222w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1222" height="763" loading="lazy" alt="Research quadcopter hovering against a blue sky"></div>
         <div class="case-text">
           <p class="kind">Texas A&amp;M, master's research</p>
@@ -624,7 +661,7 @@
           <ul class="layers" data-layers="mech" aria-label="Layers"></ul>
         </div>
       </article>
-      <article class="case">
+      <article class="case case-lead flip">
         <div class="shot"><img src="img/golf-stress-800.webp" srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="800" height="500" loading="lazy" alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red"></div>
         <div class="case-text">
           <p class="kind">High school senior project</p>
@@ -843,7 +880,7 @@
 
     const NAMES = { app: "App", cloud: "Cloud", radio: "Radio", fw: "Firmware", board: "Board", mech: "Mechanical" };
     const swatches = (keys, tag = "li") => keys.map((k) => `<${tag}><span class="sw sw-${k}" aria-hidden="true"></span>${NAMES[k]}</${tag}>`).join("");
-    for (const ul of document.querySelectorAll(".case .layers")) ul.innerHTML = swatches(ul.dataset.layers.split(" "));
+    for (const ul of document.querySelectorAll("ul.layers[data-layers]")) ul.innerHTML = swatches(ul.dataset.layers.split(" "));
     for (const li of rows) {
       const lay = li.querySelector(".lay");
       if (lay && layersOf(li).length) lay.innerHTML = `<span class="layers">${swatches(layersOf(li), "span")}</span>`;
