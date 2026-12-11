@@ -272,10 +272,25 @@ def contact():
         telephone = f'<p><a href="tel:+1{phone.replace("-","")}">{phone}</a></p>' if phone else ""
         offices.append(render_template("office.html", city=E(city), address=E(address),
                                       locality=E(locality), telephone=telephone, maps=E(maps)))
-    intro = "Call an office below or send an inquiry through the firm’s contact form."
-    form = '<div class="directory-links"><a class="button" href="https://harneypartners.com/contact/">Open the firm’s contact form</a></div>'
-    content = form + '<div class="offices">' + "".join(offices) + "</div>"
-    page("contact","Contact",intro,section("Contact","Talk with our team.",intro,content))
+    advisor_rows = []
+    for practice in BY_TYPE["service"]:
+        if not practice.get("advisor"):
+            continue
+        advisor = BY_SLUG[practice["advisor"]]
+        channels = [link("Advisor profile", advisor["slug"])]
+        if advisor.get("email"):
+            channels.append(f'<a href="mailto:{E(advisor["email"])}">Email {E(advisor["title"].split()[0])}</a>')
+        if advisor.get("phone"):
+            number = re.sub(r"\D", "", advisor["phone"])
+            if len(number) == 10:
+                number = "+1" + number
+            channels.append(f'<a href="tel:{number}">{E(advisor["phone"])}</a>')
+        advisor_rows.append(render_template("contact-advisor.html", practice=E(practice["title"]),
+                                           name=E(advisor["title"]), role=E(advisor["role"]),
+                                           channels="".join(channels)))
+    intro = "Choose a practice to find an advisor, send a general inquiry, or call a local office."
+    content = render_template("contact.html", advisors="".join(advisor_rows), offices="".join(offices))
+    page("contact", "Contact", intro, section("Contact", "Talk with our team.", intro, content))
 
 
 def build():
