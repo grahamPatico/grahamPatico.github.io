@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Harney Partners | Design review</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <div id="review"><noscript>Enable JavaScript to browse the single-file review, or open the static pages in the source package.</noscript></div>
+  <script>
+    const pages = /* PAGES */;
+    const assets = /* ASSETS */;
+    /* INTERACTIONS */
+    function showPage() {
+      const slug = location.hash.startsWith('#/') ? location.hash.slice(2) : '';
+      const [title, body] = Object.hasOwn(pages, slug) ? pages[slug] : pages[''];
+      const review = document.getElementById('review');
+      review.innerHTML = body;
+      const titleNode = document.createElement('textarea');
+      titleNode.innerHTML = title;
+      document.title = titleNode.value;
+      for (const image of review.querySelectorAll('[data-review-asset]')) {
+        image.src = assets[image.dataset.reviewAsset];
+      }
+      const main = document.getElementById('main');
+      main.setAttribute('tabindex', '-1');
+      review.querySelector('.skip').addEventListener('click', event => {
+        event.preventDefault();
+        main.focus();
+        main.scrollIntoView();
+      });
+      window.scrollTo(0, 0);
+      activatePage();
+    }
+    window.addEventListener('hashchange', () => {
+      showPage();
+      document.getElementById('main').focus({preventScroll: true});
+    });
+    showPage();
+  </script>
+</body>
+</html>

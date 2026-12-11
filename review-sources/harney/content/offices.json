@@ -1,0 +1,75 @@
+[
+  {
+    "city": "Austin",
+    "address": [
+      "Westech 360",
+      "8911 North Capital of Texas Highway",
+      "Suite 2120",
+      "Austin, Texas 78759"
+    ],
+    "phone": "512-892-0803"
+  },
+  {
+    "city": "Chicago",
+    "address": [
+      "1211 W. 22nd Street",
+      "Suite 303",
+      "Oak Brook, IL 60523"
+    ],
+    "phone": "630-655-3002"
+  },
+  {
+    "city": "Dallas",
+    "address": [
+      "2626 Cole Avenue",
+      "Suite 300",
+      "Dallas, TX 75204"
+    ],
+    "phone": "214-501-0468"
+  },
+  {
+    "city": "Detroit",
+    "address": [
+      "Columbia Center II",
+      "101 West Big Beaver Road",
+      "14th Floor",
+      "Troy, MI 48084"
+    ]
+  },
+  {
+    "city": "El Paso",
+    "address": [
+      "Wells Fargo Plaza",
+      "221 N. Kansas Street",
+      "Suite 700",
+      "El Paso, TX 79901"
+    ]
+  },
+  {
+    "city": "Houston",
+    "address": [
+      "1000 Main Street",
+      "Suite 2300",
+      "Houston, Texas 77002"
+    ],
+    "phone": "281-624-4614"
+  },
+  {
+    "city": "Madison",
+    "address": [
+      "Park Bank Plaza",
+      "2810 Crossroads Drive",
+      "Suite 4000",
+      "Madison, Wisconsin 53718"
+    ],
+    "phone": "608-234-5232"
+  },
+  {
+    "city": "New York",
+    "address": [
+      "125 Park Ave",
+      "25th Floor, Suite 2543",
+      "New York, NY 10017"
+    ]
+  }
+]
