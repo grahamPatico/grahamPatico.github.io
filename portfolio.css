@@ -280,17 +280,27 @@ h2 span {
 .reticle {
   position: absolute;
   inset: 25% 34% 19% 36%;
-  background:
-    linear-gradient(white, white) top left/12px 1px,
-    linear-gradient(white, white) top left/1px 12px,
-    linear-gradient(white, white) top right/12px 1px,
-    linear-gradient(white, white) top right/1px 12px,
-    linear-gradient(white, white) bottom left/12px 1px,
-    linear-gradient(white, white) bottom left/1px 12px,
-    linear-gradient(white, white) bottom right/12px 1px,
-    linear-gradient(white, white) bottom right/1px 12px;
-  background-repeat: no-repeat;
   opacity: 0.75;
+  pointer-events: none;
+}
+.reticle::before,
+.reticle::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+}
+.reticle::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid white;
+  border-left: 1px solid white;
+}
+.reticle::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid white;
+  border-right: 1px solid white;
 }
 .viewer figcaption {
   display: flex;
@@ -867,5 +877,26 @@ details[open] > summary .expand:before {
   .filters,
   .views {
     display: none;
+  }
+}
+
+.nameplate,
+.mast nav a,
+.photo-label,
+.viewer small,
+.section-title a {
+  white-space: nowrap;
+}
+.button {
+  width: fit-content;
+}
+.demo-bar img {
+  width: 102px;
+}
+@media (max-width: 440px) {
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 }
