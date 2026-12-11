@@ -87,6 +87,9 @@ def card(r, short=False):
     label = r.get("role") or category
     summary = "" if short else f'<p>{E(r.get("excerpt", ""))}</p>'
     dest = f'<a href="{E(r["source"])}">{E(r["title"])}</a>' if r.get("external") else link(r["title"], r["slug"], "")
+    keywords = ""
+    if r["type"] == "case":
+        keywords = ' data-keywords="' + E(re.sub(r"<[^>]+>", " ", r["body"])) + '"'
     portrait = ""
     if r["type"] == "person" and portrait_path(r):
         portrait = f'<img class="team-photo" src="{E(portrait_path(r))}" alt="" loading="lazy">'
@@ -96,11 +99,67 @@ def card(r, short=False):
     if r.get("external"):
         label += " · Original publication"
     return render_template("card.html", category=E(category), label=E(label),
-                           destination=dest, summary=summary, portrait=portrait)
+                           destination=dest, summary=summary, portrait=portrait, keywords=keywords)
+
+
+def service_directory():
+    rows = [render_template("service-row.html", url=route(r["slug"]), situation=E(r["situation"]),
+                            title=E(r["title"])) for r in BY_TYPE["service"]]
+    intro = "Choose the situation closest to yours to explore how our advisors can help."
+    content = render_template("service-directory.html", services="".join(rows))
+    page("services", "Advisory services", intro, section("Advisory services", "What brings you here?", intro, content))
+
+
+def service_page(r):
+    evidence = []
+    if r.get("example"):
+        case = BY_SLUG[r["example"]]
+        evidence.append('<div><p class="kicker">An engagement to explore</p><h2>'
+                        + link(case["title"], case["slug"], "case-title") + '</h2><p>'
+                        + E(case["excerpt"]) + '</p>' + link("Read the case study", case["slug"]) + '</div>')
+    if r.get("advisor"):
+        person = BY_SLUG[r["advisor"]]
+        photo = portrait_path(person)
+        portrait = f'<img src="{E(photo)}" alt="" loading="lazy">' if photo else ""
+        evidence.append('<div><p class="kicker">An advisor in this field</p><div class="advisor-mini">'
+                        + portrait + '<div>' + link(person["title"], person["slug"])
+                        + '<p>' + E(person["role"]) + '</p></div></div></div>')
+    if not evidence:
+        evidence.append('<div><p class="kicker">Investment banking affiliate</p><h2>Harney Capital</h2>'
+                        '<p>Explore the affiliate’s transaction advisory team and services.</p>'
+                        '<a class="text-link" href="https://harneycapital.com/">Meet Harney Capital</a></div>')
+    body = render_template("service-page.html", title=E(r["title"]), excerpt=E(r["excerpt"]),
+                           body=r["body"], evidence="".join(evidence), contact=contact_band())
+    page(r["slug"], r["title"], r["excerpt"], body)
+
+
+def profile_page(r):
+    photo = portrait_path(r)
+    portrait = f'<img class="profile-photo" src="{E(photo)}" alt="{E(r["title"])}">' if photo else ""
+    actions = []
+    if r.get("email"):
+        actions.append(f'<a class="button" href="mailto:{E(r["email"])}">Email {E(r["title"].split()[0])}</a>')
+    if r.get("phone"):
+        digits = re.sub(r"\D", "", r["phone"])
+        telephone = "+1" + digits if len(digits) == 10 else digits
+        actions.append(f'<a class="text-link" href="tel:{telephone}">{E(r["phone"])}</a>')
+    if not actions:
+        actions.append(link("Contact the firm", "contact", "button"))
+    # Preserve additional bio content while showing the summary only once.
+    details = r["body"].removeprefix("<p>" + E(r["excerpt"], quote=False) + "</p>")
+    details = details.removeprefix("<p>" + r["excerpt"] + "</p>")
+    if not details.strip():
+        details = '<h2>Professional background</h2><p>Find the advisor’s full biography on the firm’s website.</p>'
+    body = render_template("profile.html", name=E(r["title"]), role=E(r["role"]),
+                           excerpt=E(r["excerpt"]), portrait=portrait, actions="".join(actions),
+                           details=details, source=E(r["source"]))
+    page(r["slug"], r["title"], r["excerpt"], body)
 
 
 def collection(slug):
     kind, label, title, intro = COLLECTIONS[slug]
+    if kind == "service":
+        return service_directory()
     records = list(BY_TYPE[kind])
     if kind == "insight":
         archive = ROOT / "content/archive.json"
@@ -113,7 +172,9 @@ def collection(slug):
                     seen.add(source.rstrip("/"))
     categories = sorted({r.get("category", "") for r in records} - {""})
     options = "".join(f'<option>{E(c)}</option>' for c in categories)
-    select = f'<label>Category<select data-filter><option value="">All categories</option>{options}</select></label>' if len(categories) > 1 else ""
+    filter_name = {"case":"Industry", "person":"Team", "insight":"Publication type"}.get(kind, "Category")
+    all_options = {"case":"All industries", "person":"All teams", "insight":"All publications"}.get(kind, "All categories")
+    select = f'<label>{filter_name}<select data-filter><option value="">{all_options}</option>{options}</select></label>' if len(categories) > 1 else ""
     controls = f'<div class="controls" data-controls hidden><label>Search {E(title.lower())}<input type="search" data-search placeholder="Enter a keyword"></label>{select}<small data-count aria-live="polite"></small></div>' if len(records) > 7 else ""
     rows = "".join(card(r) for r in records)
     extra = ""
@@ -129,6 +190,12 @@ def collection(slug):
     if related:
         related = '<nav class="directory-links" aria-label="Related pages">' + related + '</nav>'
     content = f'{related}{controls}<div class="entry-grid">{rows}</div><p hidden data-empty>No matching entries. Try a different search or category.</p>{extra}'
+    if kind == "case":
+        featured = next((r for r in records if r.get("feature")), None)
+        if featured:
+            feature = {k:E(v) for k,v in featured["feature"].items()}
+            content = render_template("case-feature.html", title=E(featured["title"]),
+                                      url=route(featured["slug"]), **feature) + content
     page(slug, title, intro, section(label, title, intro, content))
 
 
@@ -161,14 +228,14 @@ def article(r):
     label = r.get("role") or r.get("category") or {"case":"Case study","service":"Advisory service","insight":"Insight","page":"The firm","person":"Our people"}[kind]
     aside = ""
     if kind == "person":
-        photo = portrait_path(r)
-        if photo:
-            aside += f'<img src="{E(photo)}" alt="{E(r["title"])}" loading="lazy">'
-        if r.get("email"):
-            aside += f'<a href="mailto:{E(r["email"])}">Email this advisor</a>'
-        if r.get("phone"):
-            digits = re.sub(r'\D','',r["phone"])
-            aside += f'<a href="tel:{digits}">{E(r["phone"])}</a>'
+        return profile_page(r)
+    if kind == "service":
+        return service_page(r)
+    if kind == "case":
+        for service in BY_TYPE["service"]:
+            if service.get("example") == r["slug"]:
+                aside += link(service["title"], service["slug"])
+                aside += link("Discuss a similar situation", "contact", "button")
     if kind == "case" and "automotive" in r["slug"]:
         aside += '<img src="@@assets/images/automotive.webp" alt="Illustrative metal foundry" loading="lazy">'
     aside += link("Back to " + parent_title.lower(), parent)

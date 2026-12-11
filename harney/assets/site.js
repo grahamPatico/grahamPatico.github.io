@@ -40,7 +40,8 @@ function activatePage() {
       let visible = 0;
       for (const item of items) {
         const categoryMatch = !filter || !filter.value || item.dataset.category === filter.value;
-        item.hidden = !(categoryMatch && item.textContent.toLocaleLowerCase().includes(query));
+        const searchable = item.textContent + ' ' + (item.dataset.keywords || '');
+        item.hidden = !(categoryMatch && searchable.toLocaleLowerCase().includes(query));
         if (!item.hidden) visible += 1;
       }
       count.textContent = visible + (visible === 1 ? ' entry' : ' entries');

@@ -55,3 +55,5 @@ The review is published under `/harney` on Graham Patterson's portfolio host. Th
 ```sh
 python3 scripts/publish_folder.py public-build https://graham-patterson.vercel.app/harney
 ```
+
+Each service record includes the visitor situation shown in the services directory. Optional `example` and `advisor` fields reference existing slugs. The build uses these references for case-study links and related advisor profiles. Featuring an advisor signals relevant experience and makes no claim that the advisor led that case.

@@ -6,5 +6,10 @@
   "excerpt": "A state budget impasse interrupted payments for contracted services and left the nonprofit with annual cash losses of $5 million.",
   "body": "<h2>The situation</h2><p>A state budget impasse interrupted payments for contracted services and left the nonprofit with annual cash losses of $5 million.</p><h2>The engagement</h2><p>Program changes and employee transfers helped preserve continuity of care. Within six months, the organization had moved from the cash loss to a $3 million surplus.</p>",
   "source": "https://harneypartners.com/case-study/lutheran-social-services/",
-  "order": 67
+  "order": 67,
+  "feature": {
+    "summary": "Delayed state payments threatened care programs. The organization restructured its operations and moved from an annual cash loss of $5 million to a cash surplus in less than six months.",
+    "value": "$3M",
+    "measure": "Cash surplus after restructuring"
+  }
 }
