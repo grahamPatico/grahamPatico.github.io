@@ -1,1034 +1,694 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graham Patterson | Hardware &amp; Software Engineer</title>
-<meta name="description" content="Founder of OcuTrap. I build connected hardware, firmware and software, from circuit board to app. Explore selected projects and the build log.">
-<meta property="og:title" content="Graham Patterson | Hardware &amp; Software Engineer">
-<meta property="og:description" content="Founder and engineer. Connected hardware from circuit board to app.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://graham-patterson.vercel.app/">
-<meta property="og:image" content="https://graham-patterson.vercel.app/img/social-preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Graham Patterson. Hardware, firmware and software. Founder of OcuTrap.">
-<meta name="twitter:image:alt" content="Graham Patterson. Hardware, firmware and software. Founder of OcuTrap.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://graham-patterson.vercel.app/">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230E5A3A'/><circle cx='50' cy='50' r='20' fill='none' stroke='%23F6F7F4' stroke-width='8'/><circle cx='50' cy='50' r='6' fill='%23C47A3D'/></svg>">
-<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/ibm-plex-mono-400.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/ibm-plex-mono-500.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 400 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/ibm-plex-sans-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Sans Condensed';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/ibm-plex-sans-condensed-600.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'IBM Plex Sans Condensed';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/ibm-plex-sans-condensed-700.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-  :root {
-    --paper: #F6F7F4;
-    --panel: #FFFFFF;
-    --ink: #17211B;
-    --ink-soft: #4C5852;
-    --line: #D6DAD3;
-    --edge: #AEB6AD;        /* plate sides, plate textures */
-    --mask: #0E5A3A;        /* soldermask green */
-    --copper: #B4622D;      /* copper, fills only */
-    --copper-ink: #974C1D;  /* copper dark enough for small text */
-    --fr4: #C9BE8C;         /* bare board edge */
-    --pad: #E3C16F;         /* gold pads */
-    --sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
-    --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --s: 150px;             /* plate edge before the isometric transform */
-    --gap: 50px;            /* vertical pitch between plates, and parts list row height */
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  img { display: block; max-width: 100%; }
-  a { color: var(--mask); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--copper-ink); }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--copper);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-  .skip-link { position: absolute; top: 8px; left: 24px; z-index: 20; padding: 10px 16px; background: var(--paper); transform: translateY(-200%); }
-  .skip-link:focus { transform: translateY(0); }
-  #main:focus, #log-heading:focus { outline: 2px solid var(--copper-ink); outline-offset: 6px; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 30px; }
-  .ghost-link { font-weight: 500; }
-  .work-link { display: inline-block; padding: 13px 22px; background: var(--mask); color: white; text-decoration: none; font-weight: 500; }
-  .work-link:hover { background: var(--ink); color: white; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-  /* ---- top bar ---- */
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 0;
-  }
-  .mark { display: block; line-height: 0; }
-  .top nav { display: flex; gap: 26px; font-size: 0.95rem; }
-  .top nav a { color: var(--ink); text-decoration: none; }
-  .top nav a:hover { color: var(--mask); text-decoration: underline; }
-
-  /* ---- hero ---- */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 56px;
-    align-items: center;
-    padding: 44px 0 84px;
-  }
-  .hero h1 {
-    font-family: var(--cond);
-    font-weight: 700;
-    font-size: clamp(3.6rem, 8.4vw, 6.25rem);
-    line-height: 0.9;
-    letter-spacing: -0.025em;
-  }
-  .hero h1 span { display: block; }
-  .lede { font-size: 1.42rem; line-height: 1.38; max-width: 25ch; margin-top: 28px; }
-  /* status line: one green LED, the only looping motion on the page */
-  .now {
-    display: flex; gap: 12px; align-items: baseline;
-    max-width: 40ch; margin-top: 24px; padding: 12px 16px;
-    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--mask);
-    font-size: 0.95rem; line-height: 1.45; color: var(--ink-soft);
-  }
-  .now strong { color: var(--ink); font-weight: 600; }
-  .led { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #2FA866; box-shadow: 0 0 0 3px rgba(47, 168, 102, 0.18); translate: 0 -1px; }
-  .reach { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 0.95rem; }
-
-  /* ---- the stack: six plates, a parts list ---- */
-  .stack { display: grid; grid-template-columns: calc(var(--s) * 1.5) minmax(0, 1fr); }
-  .plates { position: relative; height: calc(var(--s) + 5 * var(--gap) + 12px); list-style: none; }
-  .plate {
-    --side: var(--edge);
-    position: absolute;
-    left: 50%;
-    top: calc(var(--i) * var(--gap));
-    width: var(--s);
-    height: var(--s);
-    margin-left: calc(var(--s) / -2);
-    z-index: calc(10 - var(--i));
-    transform: scaleY(0.5) rotate(45deg);
-    background-color: var(--panel);
-    border: 2px solid var(--ink);
-    /* stepped shadows read as the plate's thickness once it is tilted */
-    box-shadow:
-      1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side),
-      5px 5px 0 var(--side), 6px 6px 0 var(--side), 7px 7px 0 var(--side), 8px 8px 0 var(--side),
-      9px 9px 0 var(--side), 10px 10px 0 var(--side), 11px 11px 0 var(--side), 13px 13px 0 var(--ink);
-    transition: background-color 0.2s ease, border-color 0.2s ease, top 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-    cursor: pointer;
-  }
-  .plate.peek { top: calc(var(--i) * var(--gap) - 14px); --side: var(--copper); border-color: var(--copper-ink); background-color: #FBEFE6; }
-  .p-board.peek { background-color: var(--mask); }
-  /* a faint board-grid behind the stack, fading out at the edges */
-  .stack { position: relative; }
-  .stack::before {
-    content: ""; position: absolute; inset: -40px -24px -24px -40px; z-index: -1;
-    background-image: radial-gradient(circle, var(--edge) 1px, transparent 1.4px);
-    background-size: 18px 18px;
-    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 30% 50%, #000 30%, transparent 75%);
-            mask-image: radial-gradient(ellipse 60% 60% at 30% 50%, #000 30%, transparent 75%);
-    opacity: 0.7;
-  }
-  .p-app {
-    background-image:
-      linear-gradient(var(--line) 1.5px, transparent 1.5px),
-      linear-gradient(90deg, var(--line) 1.5px, transparent 1.5px);
-    background-size: 25px 25px;
-  }
-  .p-cloud {
-    background-image: radial-gradient(circle, var(--edge) 1.7px, transparent 2.2px);
-    background-size: 15px 15px;
-  }
-  .p-radio {
-    background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 11px, var(--edge) 11px 12.5px);
-  }
-  .p-fw {
-    background-image:
-      repeating-linear-gradient(90deg, transparent 0 27px, var(--panel) 27px 35px),
-      repeating-linear-gradient(0deg, transparent 0 10px, var(--edge) 10px 11.5px);
-  }
-  .p-board {
-    --side: var(--fr4);
-    background-color: var(--mask);
-    background-image:
-      radial-gradient(circle, var(--pad) 2.4px, transparent 3px),
-      repeating-linear-gradient(90deg, transparent 0 13px, #C47A3D 13px 15px);
-    background-size: 30px 30px, auto;
-  }
-  .p-mech {
-    background-image: repeating-linear-gradient(0deg, transparent 0 7px, var(--edge) 7px 8.5px);
-  }
-  .plate.on { --side: var(--copper); border-color: var(--copper-ink); background-color: #FBEFE6; }
-  .p-board.on { background-color: var(--mask); }
-
-  .partlist { padding-top: calc(var(--s) / 2 - var(--gap) / 2 - 26px); }
-  .parts-head {
-    display: flex;
-    justify-content: space-between;
-    height: 26px;
-    padding: 0 10px 0 68px;
-    font-size: 0.8rem;
-    color: var(--ink-soft);
-  }
-  .parts { list-style: none; }
-  .parts button {
-    position: relative;
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    column-gap: 12px;
-    align-items: center;
-    width: 100%;
-    height: var(--gap);
-    padding: 0 10px 0 32px;
-    text-align: left;
-    transition: background-color 0.15s ease;
-  }
-  .parts button::before {   /* leader line from the plate's corner */
-    content: "";
-    position: absolute;
-    left: -7px;
-    top: 50%;
-    width: 35px;
-    border-top: 1px solid var(--ink-soft);
-  }
-  .parts button:hover, .parts button.peek { background: var(--panel); }
-  .parts button.peek .no { border-color: var(--copper-ink); color: var(--copper-ink); }
-  .parts button.peek::before { border-top-color: var(--copper-ink); }
-  .parts .no {
-    width: 24px;
-    height: 24px;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    background: var(--paper);
-    display: grid;
-    place-items: center;
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    position: relative;
-  }
-  .parts .what { min-width: 0; line-height: 1.25; }
-  .parts .nm { display: block; font-family: var(--cond); font-weight: 600; font-size: 1.12rem; }
-  .parts .tools {
-    display: block;
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .parts .qty { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); min-width: 2ch; text-align: right; }
-  .parts button[aria-pressed="true"] { background: var(--panel); }
-  .parts button[aria-pressed="true"] .no { background: var(--copper-ink); border-color: var(--copper-ink); color: #fff; }
-  .parts button[aria-pressed="true"] .qty { color: var(--copper-ink); font-weight: 500; }
-  .stack-hint { padding: 14px 10px 0 68px; font-size: 0.85rem; color: var(--ink-soft); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .led { animation: blink 2.4s ease-in-out infinite; }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    /* the one load moment: the stack assembles from the bottom plate up */
-    .plate { animation: settle 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc((5 - var(--i)) * 85ms + 120ms); }
-    .parts li { animation: appear 0.4s ease both; animation-delay: calc((5 - var(--i)) * 85ms + 420ms); }
-    @keyframes settle { from { opacity: 0; translate: 0 -54px; } to { opacity: 1; translate: 0 0; } }
-    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-
-  /* ---- sections ---- */
-  .sec { padding: 0 0 92px; }
-  .sec-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    border-top: 1.5px solid var(--ink);
-    padding-top: 14px;
-    margin-bottom: 30px;
-  }
-  .sec h2 { font-family: var(--cond); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.01em; line-height: 1.1; }
-  .sec-note { font-size: 0.92rem; color: var(--ink-soft); }
-
-  /* ---- R1 feature band: the one big photograph ---- */
-  .feature { position: relative; margin-bottom: 92px; background: var(--ink); }
-  .feature-img { width: 100%; height: clamp(420px, 46vw, 580px); object-fit: cover; object-position: 50% 58%; }
-  .feature-card {
-    position: absolute;
-    left: 32px;
-    bottom: 32px;
-    width: min(420px, calc(100% - 64px));
-    padding: 26px 28px 24px;
-    background: var(--mask);
-    color: var(--paper);
-    border-bottom: 6px solid var(--fr4);
-  }
-  .feature-card .kind { color: rgba(246, 247, 244, 0.75); }
-  .feature-card h2 { font-family: var(--cond); font-weight: 700; font-size: 2.3rem; line-height: 1.02; letter-spacing: -0.015em; }
-  .feature-card > p { margin-top: 10px; font-size: 1rem; color: rgba(246, 247, 244, 0.88); }
-  .feature-card .layers { margin-top: 14px; color: rgba(246, 247, 244, 0.85); }
-  .feature-card .sw { border-color: var(--paper); }
-  .feature-card .case-links a { color: var(--pad); }
-  .feature-card .case-links a:hover { color: var(--paper); }
-  .feature-card a:focus-visible { outline-color: var(--pad); }
-
-  /* ---- selected work: 12 columns, rows alternate 7/5 and 5/7 ---- */
-  .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 32px; }
-  .case.w7 { grid-column: span 7; }
-  .case.w5 { grid-column: span 5; }
-  .case.w5 .shot { aspect-ratio: 8 / 7; }   /* matches a 7-col 16:10 shot's height */
-  .case-lead.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-  .case-lead.flip .shot { order: 2; }
-  .case-lead {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 40px;
-    align-items: center;
-  }
-  .shot {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    overflow: hidden;
-  }
-  .shot img { width: 100%; height: 100%; object-fit: cover; }
-  .shot-link { display: block; height: 100%; }
-  @media (prefers-reduced-motion: no-preference) {
-    .shot-link img { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .case:hover .shot-link img { transform: scale(1.03); }
-  }
-  /* project status, pinned to the photo's corner */
-  .badge {
-    position: absolute; top: 14px; left: 14px; z-index: 1;
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 5px 10px 5px 9px;
-    background: var(--paper); color: var(--ink);
-    border: 1px solid var(--ink);
-    font-size: 0.8rem; font-weight: 500; line-height: 1.2;
-    pointer-events: none;
-  }
-  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--edge); }
-  .badge.live::before { background: #2FA866; }
-  .badge.design::before { background: var(--copper); }
-  .shot.shot-info {   /* app facts where a picture will go */
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 24px;
-    align-items: center;
-    padding: 24px 28px;
-  }
-  .shot.shot-info {
-    background-color: var(--mask);
-    border-color: var(--mask);
-    color: var(--paper);
-    background-image: radial-gradient(circle, rgba(227, 193, 111, 0.28) 1.6px, transparent 2px);
-    background-size: 22px 22px;
-    gap: 32px;
-    padding: 28px 40px;
-  }
-  .shot.shot-info img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 0 0 1px rgba(246, 247, 244, 0.25); }
-  .shot-info strong { display: block; font-family: var(--cond); font-weight: 600; font-size: 1.35rem; margin-bottom: 6px; }
-  .shot-info ul { list-style: none; font-size: 0.95rem; line-height: 1.65; color: rgba(246, 247, 244, 0.82); }
-  .shot-info li { position: relative; padding-left: 16px; }
-  .shot-info li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--pad); }
-  .case:not(.case-lead) { display: flex; flex-direction: column; }
-  .case-text { padding-top: 16px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
-  .case:not(.case-lead) .case-links { margin-top: auto; padding-top: 12px; }
-  .case-lead .case-text { padding-top: 0; }
-  .case h3 { font-family: var(--cond); font-weight: 600; font-size: 1.8rem; line-height: 1.1; letter-spacing: -0.01em; }
-  .case h3 a { color: inherit; text-decoration: none; }
-  .case h3 a:hover { color: var(--mask); text-decoration: underline; text-decoration-thickness: 2px; }
-  .case-lead h3 { font-size: 2.4rem; line-height: 1.02; }
-  .case-lead .case-text > p { font-size: 1.05rem; }
-  .kind { font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 4px; }
-  .case-text > p { font-size: 0.98rem; color: var(--ink-soft); margin-top: 8px; max-width: 46ch; }
-  .case-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.94rem; }
-  .views { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 18px; }
-  .views button {
-    min-height: 44px;
-    font-size: 0.86rem;
-    padding: 4px 9px;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-  }
-  .views button:hover { border-color: var(--ink); }
-  .views button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-
-  /* ---- layer swatches: the hero's plate textures, carried down the page ---- */
-  .layers { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.84rem; color: var(--ink-soft); }
-  .layers > * { display: inline-flex; align-items: center; gap: 6px; list-style: none; }
-  .sw { width: 13px; height: 13px; flex: none; border: 1.5px solid var(--ink); background-color: var(--panel); transform: scaleY(0.6) rotate(45deg); }
-  .sw-app { background-image: linear-gradient(var(--edge) 1px, transparent 1px), linear-gradient(90deg, var(--edge) 1px, transparent 1px); background-size: 4px 4px; }
-  .sw-cloud { background-image: radial-gradient(circle, var(--ink-soft) 0.8px, transparent 1.1px); background-size: 3.5px 3.5px; }
-  .sw-radio { background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 2px, var(--ink-soft) 2px 3px); }
-  .sw-fw { background-image: repeating-linear-gradient(0deg, transparent 0 2px, var(--ink-soft) 2px 3px); }
-  .sw-board { background-color: var(--mask); background-image: radial-gradient(circle, var(--pad) 1px, transparent 1.4px); background-size: 5px 5px; }
-  .sw-mech { background-image: repeating-linear-gradient(90deg, transparent 0 2px, var(--edge) 2px 3px); }
-  .case .layers { margin-top: 12px; }
-
-  /* ---- build log ---- */
-  .filters { display: flex; flex-wrap: wrap; gap: 12px 34px; margin-bottom: 16px; }
-  .fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .fgroup > span { font-size: 0.86rem; color: var(--ink-soft); margin-right: 4px; }
-  .chip { min-height: 44px; font-size: 0.86rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; }
-  .chip:hover { border-color: var(--ink); }
-  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-
-  .log { list-style: none; border-top: 1px solid var(--line); }
-  .log > li { border-bottom: 1px solid var(--line); }
-  .log > li:hover { background: var(--panel); }
-  .row {
-    display: grid;
-    grid-template-columns: 22px 46px 180px minmax(0, 1fr) 232px 98px;
-    gap: 18px;
-    align-items: baseline;
-    padding: 17px 8px;
-  }
-  .rev { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; color: var(--copper-ink); }
-  .yr { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); }
-  .row h3 { font-size: 1.02rem; font-weight: 600; letter-spacing: -0.01em; }
-  .row p { font-size: 0.93rem; color: var(--ink-soft); }
-  .lay { font-size: 0.84rem; color: var(--ink-soft); }
-  .go, .st { font-size: 0.86rem; white-space: nowrap; justify-self: end; }
-  .st { color: var(--ink-soft); }
-  .log-empty { padding: 26px 8px; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
-  .log-empty button { color: var(--mask); text-decoration: underline; text-underline-offset: 3px; }
-
-  /* ---- about ---- */
-  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
-  .about-body { grid-column: 2; }
-  .about-body > p + p { margin-top: 20px; }
-  .about-body > p { font-size: 1.2rem; line-height: 1.5; max-width: 54ch; }
-  .tools-table { margin-top: 34px; border-top: 1px solid var(--line); }
-  .tools-table > div {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 16px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.95rem;
-  }
-  .tools-table dt { font-weight: 600; }
-  .tools-table dd { color: var(--ink-soft); }
-
-  /* ---- contact ---- */
-  .board-panel {
-    position: relative;
-    padding: 64px 64px 56px;
-    background-color: var(--mask);
-    color: var(--paper);
-    border-bottom: 10px solid var(--fr4);
-    /* four plated mounting holes, one per corner */
-    background-image:
-      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px),
-      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px),
-      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px),
-      radial-gradient(circle, var(--paper) 0 5px, var(--pad) 5.5px 10px, transparent 10.5px);
-    background-size: 24px 24px;
-    background-repeat: no-repeat;
-    background-position: 14px 14px, calc(100% - 14px) 14px, 14px calc(100% - 14px), calc(100% - 14px) calc(100% - 14px);
-  }
-  .board-panel .lead { font-size: 1.2rem; max-width: 40ch; margin-bottom: 18px; color: rgba(246, 247, 244, 0.85); }
-  .board-panel a { color: var(--pad); }
-  .board-panel a:hover { color: var(--paper); }
-  .board-panel a:focus-visible { outline-color: var(--pad); }
-  .board-panel .mail { color: var(--paper); text-decoration-color: var(--pad); }
-  .board-panel .mail:hover { color: var(--pad); }
-  .silk { position: absolute; right: 64px; bottom: 22px; font-family: var(--mono); font-size: 0.75rem; color: rgba(246, 247, 244, 0.55); }
-  .mail {
-    display: inline-block;
-    font-family: var(--cond);
-    font-weight: 600;
-    font-size: clamp(1.4rem, 5.2vw, 3.4rem);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    color: var(--ink);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 8px;
-    overflow-wrap: anywhere;
-  }
-  .mail:hover { color: var(--mask); }
-  .elsewhere { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
-  footer { padding: 0 0 44px; font-size: 0.86rem; color: var(--ink-soft); }
-
-  @media (max-width: 1000px) {
-    .hero { grid-template-columns: 1fr; gap: 44px; padding-bottom: 72px; }
-    .lede { max-width: 34ch; }
-    .work { gap: 44px 24px; }
-    .feature-card h2 { font-size: 2rem; }
-    .row { grid-template-columns: 22px 46px 180px minmax(0, 1fr) 98px; }
-    .row .lay { grid-column: 4; grid-row: 2; }
-    .row .go, .row .st { grid-column: 5; grid-row: 1; }
-  }
-  @media (max-width: 720px) {
-    .top nav { gap: 18px; font-size: 0.92rem; }
-    .hero { padding-top: 24px; }
-    .lede { font-size: 1.25rem; }
-    .stack::before { display: none; }
-    :root { --s: 96px; --gap: 44px; }
-    .hero { gap: 28px; padding-bottom: 48px; }
-    .stack { grid-template-columns: calc(var(--s) * 1.5) minmax(0, 1fr); }
-    .partlist { padding-top: calc(var(--s) / 2 - var(--gap) / 2 - 26px); }
-    .parts-head { padding-left: 16px; font-size: 0.72rem; }
-    .parts button { padding: 0 8px 0 16px; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
-    .parts button::before { left: -5px; width: 15px; }
-    .parts .no, .parts .tools { display: none; }
-    .parts .nm { font-size: 1rem; }
-    .stack-hint { padding: 8px 0 0; font-size: 0.78rem; }
-    .sec-head { flex-wrap: wrap; gap: 8px 16px; }
-    .sec-head h2 { flex-shrink: 0; }
-    .shot.shot-info { gap: 16px; padding: 20px; min-height: 220px; aspect-ratio: auto; }
-    .sec { padding-bottom: 68px; }
-    .work { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-    .case.w7, .case.w5 { grid-column: auto; }
-    .case.w5 .shot { aspect-ratio: 16 / 10; }
-    .case-lead.flip { grid-template-columns: 1fr; }
-    .case-lead.flip .shot { order: 0; }
-    .feature { margin: 0 -24px 68px; }
-    .feature-img { height: 300px; }
-    .feature-card { position: static; width: auto; padding: 24px; }
-    .feature-card h2 { font-size: 1.8rem; }
-    .case-lead { grid-template-columns: 1fr; gap: 0; }
-    .case-lead .case-text { padding-top: 16px; }
-    .case h3 { font-size: 1.6rem; }
-    .case-lead h3 { font-size: 1.9rem; }
-    .row { grid-template-columns: 20px 40px minmax(0, 1fr); gap: 6px 10px; padding: 18px 4px; }
-    .row h3 { grid-column: 1 / -1; grid-row: 2; }
-    .row .go, .row .st { grid-column: 3; grid-row: 1; }
-    .row p { grid-column: 1 / -1; grid-row: 3; }
-    .row .lay { grid-column: 1 / -1; grid-row: 4; }
-    .about { grid-template-columns: 1fr; gap: 0; }
-    .about-body { grid-column: 1; }
-    .about-body > p { font-size: 1.1rem; }
-    .tools-table > div { grid-template-columns: 1fr; gap: 2px; }
-  }
-  @media (max-width: 720px) {
-    .board-panel { padding: 48px 24px 56px; }
-    .silk { right: 50px; bottom: 18px; }
-    .shot.shot-info { padding: 24px; }
-    .shot.shot-info img { width: 72px; height: 72px; border-radius: 16px; }
-    .shot-info ul { font-size: 0.88rem; line-height: 1.5; }
-  }
-  @media (max-width: 360px) {
-    .wrap { padding: 0 16px; }
-    .top nav { gap: 12px; font-size: 0.85rem; }
-    :root { --s: 80px; }
-  }
-</style>
-</head>
-<body id="top">
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="wrap">
-
-  <header class="top">
-    <a class="mark" href="#top" aria-label="Graham Patterson, top of page">
-      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#0E5A3A"/><circle cx="50" cy="50" r="20" fill="none" stroke="#F6F7F4" stroke-width="8"/><circle cx="50" cy="50" r="6" fill="#C47A3D"/></svg>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#log">Build log</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main id="main" tabindex="-1">
-  <section class="hero">
-    <div>
-      <h1><span>Graham</span><span>Patterson</span></h1>
-      <p class="lede">I design connected hardware end to end: the circuit board, the firmware, the radio, the cloud and the app. Founder of <a href="https://ocutrap.com">OcuTrap</a>.</p>
-      <p class="now"><span class="led" aria-hidden="true"></span><span><strong>On the bench now:</strong> X1, OcuTrap's next-generation board with a new radio design.</span></p>
-      <p class="hero-actions">
-        <a class="work-link" href="#work">See selected work <span aria-hidden="true">↓</span></a>
-        <a class="ghost-link" href="#contact">Get in touch</a>
-      </p>
-      <p class="reach">
-        <a href="https://github.com/grahamPatico">GitHub</a>
-        <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn</a>
-      </p>
-    </div>
-
-    <div class="stack">
-      <ol class="plates" aria-hidden="true">
-        <li class="plate p-app" data-layer="app" style="--i:0"></li>
-        <li class="plate p-cloud" data-layer="cloud" style="--i:1"></li>
-        <li class="plate p-radio" data-layer="radio" style="--i:2"></li>
-        <li class="plate p-fw" data-layer="fw" style="--i:3"></li>
-        <li class="plate p-board" data-layer="board" style="--i:4"></li>
-        <li class="plate p-mech" data-layer="mech" style="--i:5"></li>
-      </ol>
-      <div class="partlist">
-        <p class="parts-head" aria-hidden="true"><span>Layer</span><span>Log entries</span></p>
-        <ol class="parts" aria-label="Layers of the stack. Select one to filter the build log.">
-          <li style="--i:0"><button type="button" data-set-layer="app" data-jump aria-pressed="false"><span class="no">1</span><span class="what"><span class="nm">App</span><span class="tools">TypeScript, React, React Native, Swift</span></span><span class="qty" data-count="app">5</span></button></li>
-          <li style="--i:1"><button type="button" data-set-layer="cloud" data-jump aria-pressed="false"><span class="no">2</span><span class="what"><span class="nm">Cloud</span><span class="tools">Convex, Node, Python, vision pipelines</span></span><span class="qty" data-count="cloud">3</span></button></li>
-          <li style="--i:2"><button type="button" data-set-layer="radio" data-jump aria-pressed="false"><span class="no">3</span><span class="what"><span class="nm">Radio</span><span class="tools">Cellular, OTA fleet updates</span></span><span class="qty" data-count="radio">7</span></button></li>
-          <li style="--i:3"><button type="button" data-set-layer="fw" data-jump aria-pressed="false"><span class="no">4</span><span class="what"><span class="nm">Firmware</span><span class="tools">Embedded C/C++, Particle, power</span></span><span class="qty" data-count="fw">8</span></button></li>
-          <li style="--i:4"><button type="button" data-set-layer="board" data-jump aria-pressed="false"><span class="no">5</span><span class="what"><span class="nm">Board</span><span class="tools">KiCad, PCB layout, sensors, motor control</span></span><span class="qty" data-count="board">4</span></button></li>
-          <li style="--i:5"><button type="button" data-set-layer="mech" data-jump aria-pressed="false"><span class="no">6</span><span class="what"><span class="nm">Mechanical</span><span class="tools">Fusion 360, enclosures, DFM</span></span><span class="qty" data-count="mech">3</span></button></li>
-        </ol>
-        <p class="stack-hint">One person, whole stack. Select a layer to filter the build log.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="feature" aria-labelledby="r1-heading">
-    <img class="feature-img" src="img/r1-open-1200.webp" srcset="img/r1-open-480.webp 480w, img/r1-open-800.webp 800w, img/r1-open-1200.webp 1200w" sizes="(max-width: 720px) 100vw, (max-width: 1200px) calc(100vw - 48px), 1152px" decoding="async" width="1200" height="624" alt="OcuTrap R1 on a cage trap, enclosure open, showing the control board, status LEDs and battery">
-    <div class="feature-card">
-      <p class="kind">OcuTrap</p>
-      <h2 id="r1-heading">R1, production trap</h2>
-      <p>Custom PCB, motorized door, ToF capture detection, OTA fleet updates. Ships today.</p>
-      <ul class="layers" data-layers="mech board fw radio" aria-label="Layers"></ul>
-      <p class="case-links"><a href="https://ocutrap.com">ocutrap.com</a></p>
-    </div>
-  </section>
-
-  <section class="sec" id="work">
-    <div class="sec-head">
-      <h2>Selected work</h2>
-      <p class="sec-note">OcuTrap, side projects and school</p>
-    </div>
-    <div class="work">
-
-      <article class="case case-lead">
-        <div class="shot"><span class="badge live">Live</span><a class="shot-link" href="https://ocutrap.com" tabindex="-1" aria-hidden="true"><img id="platform-shot" src="img/platform-1400.webp" srcset="img/platform-480.webp 480w, img/platform-800.webp 800w, img/platform-1400.webp 1400w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(66.67vw - 53.33px), 694px" decoding="async" loading="lazy" width="1400" height="875" alt="OcuTrap web app showing a grid of traps with wildlife photos, beside the mobile app showing a captured raccoon"></a></div>
-        <div class="case-text">
-          <p class="kind">OcuTrap</p>
-          <h3><a href="https://ocutrap.com">OcuTrap platform</a></h3>
-          <p>Real-time web and mobile app on Convex. Fleet ops, analytics, billing, storefront.</p>
-          <ul class="layers" data-layers="cloud app" aria-label="Layers"></ul>
-          <div class="views" role="group" aria-label="Platform screens">
-            <button type="button" aria-pressed="true" data-shot="img/platform-1400.webp" data-srcset="img/platform-480.webp 480w, img/platform-800.webp 800w, img/platform-1400.webp 1400w" data-width="1400" data-height="875" data-alt="OcuTrap web app showing a grid of traps with wildlife photos, beside the mobile app showing a captured raccoon">Overview</button>
-            <button type="button" aria-pressed="false" data-shot="img/11-trap-detail-1200.webp" data-srcset="img/11-trap-detail-480.webp 480w, img/11-trap-detail-800.webp 800w, img/11-trap-detail-1200.webp 1200w" data-width="1200" data-height="750" data-alt="Trap detail screen with latest image, arm mode and door controls">Trap detail</button>
-            <button type="button" aria-pressed="false" data-shot="img/28-map-1200.webp" data-srcset="img/28-map-480.webp 480w, img/28-map-800.webp 800w, img/28-map-1200.webp 1200w" data-width="1200" data-height="750" data-alt="Fleet map screen">Map</button>
-            <button type="button" aria-pressed="false" data-shot="img/30-analytics-1200.webp" data-srcset="img/30-analytics-480.webp 480w, img/30-analytics-800.webp 800w, img/30-analytics-1200.webp 1200w" data-width="1200" data-height="750" data-alt="Analytics screen">Analytics</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graham Patterson | Hardware &amp; Software Engineer</title>
+    <meta
+      name="description"
+      content="Austin engineer and OcuTrap co-founder. Explore Taskline, connected hardware and a decade of hands-on engineering projects."
+    />
+    <meta property="og:title" content="Graham Patterson | Hardware &amp; Software Engineer" />
+    <meta
+      property="og:description"
+      content="Austin engineer and OcuTrap co-founder. Explore Taskline, connected hardware and a decade of hands-on engineering projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://graham-patterson.vercel.app/" />
+    <meta property="og:image" content="https://graham-patterson.vercel.app/img/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta
+      property="og:image:alt"
+      content="Graham Patterson. Hardware, firmware and software. Founder of OcuTrap."
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Graham Patterson. Hardware, firmware and software. Founder of OcuTrap."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://graham-patterson.vercel.app/" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="portfolio.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast wrap">
+      <a class="nameplate" href="#top"
+        ><img src="mark.svg" alt="" width="36" height="36" /> Graham Patterson</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#log">Build log</a><a href="#about">About</a
+        ><a class="contact-nav" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero wrap" aria-labelledby="intro">
+        <div class="intro">
+          <p class="label"><i></i> Austin, Texas</p>
+          <h1 id="intro">Graham<br />Patterson<span>.</span></h1>
+          <p class="profession">Hardware &amp; software engineer</p>
+          <p class="lede">
+            I co-founded OcuTrap to bring a trap check to your phone. Now I’m building Taskline, a workspace
+            for teams that run projects with AI agents.
+          </p>
+          <a class="button" href="#work">Explore my work <b aria-hidden="true">↓</b></a>
+        </div>
+        <figure class="viewer">
+          <div class="frame">
+            <img
+              id="field-photo"
+              src="img/r1-open-1200.webp"
+              srcset="img/r1-open-480.webp 480w, img/r1-open-800.webp 800w, img/r1-open-1200.webp 1200w"
+              sizes="(max-width: 780px) 100vw, 52vw"
+              width="1200"
+              height="624"
+              alt="Open OcuTrap R1 enclosure showing the control board and battery mounted on a trap outdoors"
+              fetchpriority="high"
+            />
+            <div class="photo-label"><i></i> Field notes</div>
+            <div class="reticle" aria-hidden="true"></div>
           </div>
-          <p class="case-links"><a href="https://ocutrap.com">ocutrap.com</a></p>
+          <figcaption>
+            <div aria-live="polite">
+              <small id="photo-index">01 / 03</small><strong id="photo-name">OcuTrap R1</strong>
+            </div>
+            <div class="arrows" aria-label="Project photographs">
+              <button type="button" id="previous" aria-label="Previous project photograph">←</button
+              ><button type="button" id="next" aria-label="Next project photograph">→</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="work-section" id="work">
+        <div class="wrap">
+          <div class="section-title">
+            <h2>Selected work<span>.</span></h2>
+            <a href="#log">Full build log ↓</a>
+          </div>
+          <div class="features">
+            <article class="project task-card">
+              <a class="task-art" href="taskline.html" aria-label="Read the Taskline case study"
+                ><img
+                  class="art"
+                  src="img/taskline-finish.webp"
+                  width="930"
+                  height="620"
+                  loading="lazy"
+                  alt="" /><img
+                  class="wordmark"
+                  src="img/taskline-logo.svg"
+                  width="202"
+                  height="48"
+                  alt="Taskline"
+              /></a>
+              <div class="project-copy">
+                <p class="label">Product software</p>
+                <h3><a href="taskline.html">Taskline</a></h3>
+                <p>
+                  A workspace for the last step of a project. Agents hand over the evidence, and a person
+                  decides when the work is done.
+                </p>
+                <a class="under" href="taskline.html">Explore Taskline <span>↗</span></a>
+              </div>
+            </article>
+            <article class="project case">
+              <div class="shot platform-art">
+                <img
+                  src="img/platform-1400.webp"
+                  srcset="
+                    img/platform-480.webp   480w,
+                    img/platform-800.webp   800w,
+                    img/platform-1400.webp 1400w
+                  "
+                  sizes="(max-width: 720px) 100vw, 55vw"
+                  alt="OcuTrap web fleet view beside the mobile capture screen"
+                  width="1400"
+                  height="875"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-copy">
+                <p class="label">Connected hardware</p>
+                <h3><a href="https://ocutrap.com">OcuTrap</a></h3>
+                <p>
+                  A trap in the field sends a capture photo to your phone. I worked on the mechanism, firmware
+                  and cellular connection, then built the software that brings them together.
+                </p>
+                <div class="views" role="group" aria-label="Platform screens">
+                  <button
+                    type="button"
+                    aria-pressed="true"
+                    data-shot="img/platform-1400.webp"
+                    data-srcset="img/platform-480.webp 480w, img/platform-800.webp 800w, img/platform-1400.webp 1400w"
+                    data-width="1400"
+                    data-height="875"
+                    data-alt="OcuTrap web app showing a grid of traps with wildlife photos, beside the mobile app showing a captured raccoon"
+                  >
+                    Overview
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed="false"
+                    data-shot="img/11-trap-detail-1200.webp"
+                    data-srcset="img/11-trap-detail-480.webp 480w, img/11-trap-detail-800.webp 800w, img/11-trap-detail-1200.webp 1200w"
+                    data-width="1200"
+                    data-height="750"
+                    data-alt="Trap detail screen with latest image, arm mode and door controls"
+                  >
+                    Trap detail
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed="false"
+                    data-shot="img/28-map-1200.webp"
+                    data-srcset="img/28-map-480.webp 480w, img/28-map-800.webp 800w, img/28-map-1200.webp 1200w"
+                    data-width="1200"
+                    data-height="750"
+                    data-alt="Fleet map screen"
+                  >
+                    Map
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed="false"
+                    data-shot="img/30-analytics-1200.webp"
+                    data-srcset="img/30-analytics-480.webp 480w, img/30-analytics-800.webp 800w, img/30-analytics-1200.webp 1200w"
+                    data-width="1200"
+                    data-height="750"
+                    data-alt="Analytics screen"
+                  >
+                    Analytics
+                  </button>
+                </div>
+                <a class="under" href="https://ocutrap.com">Visit OcuTrap <span>↗</span></a>
+              </div>
+            </article>
+          </div>
+          <h3 class="subhead">More projects</h3>
+          <div class="more">
+            <details class="archive-project case">
+              <summary>
+                <span class="thumb"
+                  ><img
+                    src="img/fabware-1280.webp"
+                    srcset="img/fabware-480.webp 480w, img/fabware-800.webp 800w, img/fabware-1280.webp 1280w"
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    alt="Fabware home page: describe the part, get the DXF, the BOM, and the order link" /></span
+                ><strong>Fabware</strong><span class="expand" aria-hidden="true"></span>
+              </summary>
+              <div class="project-detail">
+                <div class="shot">
+                  <img
+                    src="img/fabware-1280.webp"
+                    srcset="img/fabware-480.webp 480w, img/fabware-800.webp 800w, img/fabware-1280.webp 1280w"
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    alt="Fabware home page: describe the part, get the DXF, the BOM, and the order link"
+                  />
+                </div>
+                <div>
+                  <p>Describe a part, get a manufacturable DXF + McMaster-Carr BOM.</p>
+                  <p class="case-links">
+                    <a href="https://fab-ware.com">fab-ware.com</a
+                    ><a href="https://github.com/grahamPatico/fabware">GitHub</a>
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="archive-project case">
+              <summary>
+                <span class="thumb"><img ... /></span><strong>OcuGate app</strong
+                ><span class="expand" aria-hidden="true"></span>
+              </summary>
+              <div class="project-detail">
+                <div class="shot"><img ... /></div>
+                <div>
+                  <p>
+                    Cellular gate controller with an iPhone app. Open, close and share access from anywhere
+                    there is cell signal. On the App Store since 2023.
+                  </p>
+                  <p class="case-links">
+                    <a href="https://apps.apple.com/us/app/ocugate/id1571187146">App Store</a
+                    ><a href="https://ocugate.com">ocugate.com</a>
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="archive-project case">
+              <summary>
+                <span class="thumb"
+                  ><img
+                    src="img/tailsafe-1400.webp"
+                    srcset="
+                      img/tailsafe-480.webp   480w,
+                      img/tailsafe-800.webp   800w,
+                      img/tailsafe-1400.webp 1400w
+                    "
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="1400"
+                    height="875"
+                    loading="lazy"
+                    alt="Two TailSafe rear bike lights glowing red in the dark" /></span
+                ><strong>TailSafe</strong><span class="expand" aria-hidden="true"></span>
+              </summary>
+              <div class="project-detail">
+                <div class="shot">
+                  <img
+                    src="img/tailsafe-1400.webp"
+                    srcset="
+                      img/tailsafe-480.webp   480w,
+                      img/tailsafe-800.webp   800w,
+                      img/tailsafe-1400.webp 1400w
+                    "
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="1400"
+                    height="875"
+                    loading="lazy"
+                    alt="Two TailSafe rear bike lights glowing red in the dark"
+                  />
+                </div>
+                <div>
+                  <p>
+                    Rear bike light with GPS and a cellular tracker inside. Production design and first
+                    prototype board done, nothing built yet.
+                  </p>
+                  <p class="case-links"><a href="https://tailsafe.vercel.app">tailsafe.vercel.app</a></p>
+                </div>
+              </div>
+            </details>
+            <details class="archive-project case">
+              <summary>
+                <span class="thumb"
+                  ><img
+                    src="img/quad-flight-1222.webp"
+                    srcset="
+                      img/quad-flight-480.webp   480w,
+                      img/quad-flight-800.webp   800w,
+                      img/quad-flight-1222.webp 1222w
+                    "
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="1222"
+                    height="763"
+                    loading="lazy"
+                    alt="Research quadcopter hovering against a blue sky" /></span
+                ><strong>Helium-assisted quadcopter</strong><span class="expand" aria-hidden="true"></span>
+              </summary>
+              <div class="project-detail">
+                <div class="shot">
+                  <img
+                    src="img/quad-flight-1222.webp"
+                    srcset="
+                      img/quad-flight-480.webp   480w,
+                      img/quad-flight-800.webp   800w,
+                      img/quad-flight-1222.webp 1222w
+                    "
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="1222"
+                    height="763"
+                    loading="lazy"
+                    alt="Research quadcopter hovering against a blue sky"
+                  />
+                </div>
+                <div>
+                  <p>
+                    Added helium lift to a quadcopter to make it more stable in flight. Tested materials,
+                    balloon shapes and flight performance. MS Engineering Technology, Mechatronics and IoT,
+                    2023.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="archive-project case">
+              <summary>
+                <span class="thumb"
+                  ><img
+                    src="img/golf-stress-800.webp"
+                    srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w"
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red" /></span
+                ><strong>Golf course drone imaging</strong><span class="expand" aria-hidden="true"></span>
+              </summary>
+              <div class="project-detail">
+                <div class="shot">
+                  <img
+                    src="img/golf-stress-800.webp"
+                    srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w"
+                    sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px"
+                    decoding="async"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red"
+                  />
+                </div>
+                <div>
+                  <p>
+                    Water is one of a golf course's biggest bills. Flew a drone with a near-infrared camera
+                    over a course, stitched the photos into maps and used NDVI to find over- and under-watered
+                    grass.
+                  </p>
+                  <div class="views" role="group" aria-label="Golf course maps">
+                    <button
+                      type="button"
+                      aria-pressed="true"
+                      data-shot="img/golf-stress-800.webp"
+                      data-srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w"
+                      data-width="800"
+                      data-height="500"
+                      data-alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red"
+                    >
+                      Stress map
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed="false"
+                      data-shot="img/golf-ndvi-567.webp"
+                      data-srcset="img/golf-ndvi-480.webp 480w, img/golf-ndvi-567.webp 567w"
+                      data-width="567"
+                      data-height="354"
+                      data-alt="NDVI map of a full golf hole, mostly red with green tree lines"
+                    >
+                      Full hole
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed="false"
+                      data-shot="img/golf-ortho-1280.webp"
+                      data-srcset="img/golf-ortho-480.webp 480w, img/golf-ortho-800.webp 800w, img/golf-ortho-1280.webp 1280w"
+                      data-width="1280"
+                      data-height="800"
+                      data-alt="Stitched aerial photo of a golf course fairway and trees"
+                    >
+                      Aerial photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
-      </article>
+      </section>
+      <section class="log-section wrap" id="log">
+        <details class="history">
+          <summary>
+            <h2>Build log<span>.</span></h2>
+            <span class="log-hint">2016 to now</span><span class="expand" aria-hidden="true"></span>
+          </summary>
+          <p id="log-count" aria-live="polite">21 entries, 2016 to now</p>
+          <div class="filters">
+            <div class="fgroup" role="group" aria-label="Filter by kind">
+              <span>Show</span>
+              <button type="button" class="chip" data-set-kind="all" aria-pressed="true">Everything</button>
+              <button type="button" class="chip" data-set-kind="ocutrap" aria-pressed="false">OcuTrap</button>
+              <button type="button" class="chip" data-set-kind="side" aria-pressed="false">
+                Side projects
+              </button>
+              <button type="button" class="chip" data-set-kind="school" aria-pressed="false">School</button>
+            </div>
+            <div class="fgroup" role="group" aria-label="Filter by layer">
+              <span>Layer</span>
+              <button type="button" class="chip" data-set-layer="any" aria-pressed="true">Any</button>
+              <button type="button" class="chip" data-set-layer="app" aria-pressed="false">App</button>
+              <button type="button" class="chip" data-set-layer="cloud" aria-pressed="false">Cloud</button>
+              <button type="button" class="chip" data-set-layer="radio" aria-pressed="false">Radio</button>
+              <button type="button" class="chip" data-set-layer="fw" aria-pressed="false">Firmware</button>
+              <button type="button" class="chip" data-set-layer="board" aria-pressed="false">Board</button>
+              <button type="button" class="chip" data-set-layer="mech" aria-pressed="false">
+                Mechanical
+              </button>
+            </div>
+          </div>
 
-
-      <article class="case w7">
-        <div class="shot"><span class="badge live">Live</span><a class="shot-link" href="https://fab-ware.com" tabindex="-1" aria-hidden="true"><img src="img/fabware-1280.webp" srcset="img/fabware-480.webp 480w, img/fabware-800.webp 800w, img/fabware-1280.webp 1280w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1280" height="800" loading="lazy" alt="Fabware home page: describe the part, get the DXF, the BOM, and the order link"></a></div>
-        <div class="case-text">
-          <p class="kind">Side project</p>
-          <h3><a href="https://fab-ware.com">Fabware</a></h3>
-          <p>Describe a part, get a manufacturable DXF + McMaster-Carr BOM.</p>
-          <ul class="layers" data-layers="cloud app" aria-label="Layers"></ul>
-          <p class="case-links"><a href="https://fab-ware.com">fab-ware.com</a><a href="https://github.com/grahamPatico/fabware">GitHub</a></p>
+          <ol class="log" id="log-list">
+            <li data-kind="school" data-layers="">
+              <div class="row">
+                <span class="rev">A</span><span class="yr">2016</span>
+                <h3>Golf course drone imaging</h3>
+                <p>
+                  High school senior project. Near-infrared drone maps and NDVI to find stressed, over- and
+                  under-watered grass.
+                </p>
+                <span class="lay"></span>
+                <span class="st">school</span>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="fw">
+              <div class="row">
+                <span class="rev">B</span><span class="yr">2020</span>
+                <h3>Camera experiments</h3>
+                <p>Camera modules, images off tiny boards.</p>
+                <span class="lay">Firmware</span>
+                <a class="go" href="https://github.com/grahamPatico/micropython-ov2640-Pycom">GitHub</a>
+              </div>
+            </li>
+            <li data-kind="ocutrap" data-layers="">
+              <div class="row">
+                <span class="rev">C</span><span class="yr">2020</span>
+                <h3>OcuTrap, the idea</h3>
+                <p>Traps don't report. Build one that does.</p>
+                <span class="lay"></span>
+                <a class="go" href="https://ocutrap.com">ocutrap.com</a>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="app">
+              <div class="row">
+                <span class="rev">D</span><span class="yr">2020</span>
+                <h3>Xmas Tree Sizer</h3>
+                <p>
+                  iPhone AR app. See a Christmas tree at different heights in your room before you buy one.
+                </p>
+                <span class="lay">App</span>
+                <a class="go" href="https://apps.apple.com/us/app/xmas-tree-sizer/id1545536375">App Store</a>
+              </div>
+            </li>
+            <li data-kind="school" data-layers="">
+              <div class="row">
+                <span class="rev">E</span><span class="yr">2020</span>
+                <h3>Lehigh University</h3>
+                <p>BS Industrial and Systems Engineering.</p>
+                <span class="lay"></span>
+                <span class="st">degree</span>
+              </div>
+            </li>
+            <li data-kind="ocutrap" data-layers="fw radio">
+              <div class="row">
+                <span class="rev">F</span><span class="yr">2021</span>
+                <h3>Prototypes</h3>
+                <p>Dev boards, first cellular captures, duct tape.</p>
+                <span class="lay">Firmware, Radio</span>
+                <span class="st">bench</span>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="mech fw radio">
+              <div class="row">
+                <span class="rev">G</span><span class="yr">2022</span>
+                <h3>OcuRover</h3>
+                <p>Remote rover platform. Multiple iterations, cameras, motors, radios.</p>
+                <span class="lay">Mechanical, Firmware, Radio</span>
+                <span class="st">private</span>
+              </div>
+            </li>
+            <li data-kind="school" data-layers="">
+              <div class="row">
+                <span class="rev">H</span><span class="yr">2022</span>
+                <h3>FAA Part 107</h3>
+                <p>Remote Pilot Certificate. Licensed to fly small drones commercially.</p>
+                <span class="lay"></span>
+                <span class="st">certified</span>
+              </div>
+            </li>
+            <li data-kind="school" data-layers="mech">
+              <div class="row">
+                <span class="rev">I</span><span class="yr">2023</span>
+                <h3>Helium-assisted quadcopter</h3>
+                <p>
+                  Master's research at Texas A&amp;M. Helium lift for a steadier quadcopter. Materials,
+                  balloon shapes, flight tests.
+                </p>
+                <span class="lay">Mechanical</span>
+                <span class="st">research</span>
+              </div>
+            </li>
+            <li data-kind="school" data-layers="">
+              <div class="row">
+                <span class="rev">J</span><span class="yr">2023</span>
+                <h3>Texas A&amp;M University</h3>
+                <p>MS Engineering Technology, Mechatronics and IoT.</p>
+                <span class="lay"></span>
+                <span class="st">degree</span>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="fw">
+              <div class="row">
+                <span class="rev">K</span><span class="yr"></span>
+                <h3>Weather station</h3>
+                <p>Environmental sensing, logging, reporting.</p>
+                <span class="lay">Firmware</span>
+                <span class="st">personal</span>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="fw radio app">
+              <div class="row">
+                <span class="rev">L</span><span class="yr">2023</span>
+                <h3>OcuGate</h3>
+                <p>
+                  Cellular gate controller with an iPhone app. Open, close and share access from anywhere.
+                </p>
+                <span class="lay">Firmware, Radio, App</span>
+                <a class="go" href="https://apps.apple.com/us/app/ocugate/id1571187146">App Store</a>
+              </div>
+            </li>
+            <li data-kind="ocutrap" data-layers="mech board fw radio">
+              <div class="row">
+                <span class="rev">M</span><span class="yr"></span>
+                <h3>R1, production trap</h3>
+                <p>Custom PCB, motorized door, ToF capture detection, OTA fleet updates. Ships today.</p>
+                <span class="lay">Mechanical, Board, Firmware, Radio</span>
+                <a class="go" href="https://ocutrap.com">ocutrap.com</a>
+              </div>
+            </li>
+            <li data-kind="ocutrap" data-layers="board fw radio">
+              <div class="row">
+                <span class="rev">N</span><span class="yr"></span>
+                <h3>OcuCam</h3>
+                <p>In-house camera module. Images over cellular from nowhere.</p>
+                <span class="lay">Board, Firmware, Radio</span>
+                <span class="st">shipped</span>
+              </div>
+            </li>
+            <li data-kind="ocutrap" data-layers="cloud">
+              <div class="row">
+                <span class="rev">O</span><span class="yr"></span>
+                <h3>Image recognition</h3>
+                <p>Species detection on every capture. Raccoon vs possum, automatically.</p>
+                <span class="lay">Cloud</span>
+                <span class="st">shipped</span>
+              </div>
+            </li>
+            <li data-kind="ocutrap" data-layers="cloud app">
+              <div class="row">
+                <span class="rev">P</span><span class="yr"></span>
+                <h3>OcuTrap platform</h3>
+                <p>Real-time web and mobile app on Convex. Fleet ops, analytics, billing, storefront.</p>
+                <span class="lay">Cloud, App</span>
+                <a class="go" href="https://ocutrap.com">ocutrap.com</a>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="cloud app">
+              <div class="row">
+                <span class="rev">Q</span><span class="yr">2026</span>
+                <h3>Fabware</h3>
+                <p>Describe a part, get a manufacturable DXF + McMaster-Carr BOM.</p>
+                <span class="lay">Cloud, App</span>
+                <a class="go" href="https://fab-ware.com">fab-ware.com</a>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="app">
+              <div class="row">
+                <span class="rev">R</span><span class="yr">2026</span>
+                <h3>HeicDrop</h3>
+                <p>macOS menu bar image converter. One Swift file, zero dependencies.</p>
+                <span class="lay">App</span>
+                <a class="go" href="https://github.com/grahamPatico/HeicDrop">GitHub</a>
+              </div>
+            </li>
+            <li data-kind="ocutrap" data-layers="board radio">
+              <div class="row">
+                <span class="rev">S</span><span class="yr">2026</span>
+                <h3>X1, next generation</h3>
+                <p>New radio architecture, designed in KiCad. On the bench now.</p>
+                <span class="lay">Board, Radio</span>
+                <span class="st">in design</span>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="mech board fw radio">
+              <div class="row">
+                <span class="rev">T</span><span class="yr">2026</span>
+                <h3>TailSafe</h3>
+                <p>Rear bike light that is also a GPS and cellular tracker. Designed, not built yet.</p>
+                <span class="lay">Mechanical, Board, Firmware, Radio</span>
+                <a class="go" href="https://tailsafe.vercel.app">site</a>
+              </div>
+            </li>
+            <li data-kind="side" data-layers="app cloud">
+              <div class="row">
+                <span class="rev">U</span><span class="yr">2026</span>
+                <h3>Taskline</h3>
+                <p>Project close-out, agent review and shared company facts in one workspace.</p>
+                <span class="lay">App, Cloud</span><a class="go" href="taskline.html">Case study</a>
+              </div>
+            </li>
+          </ol>
+          <p class="log-empty" id="log-empty" hidden>
+            Nothing in the log matches both filters.
+            <button type="button" id="log-clear">Clear filters</button>
+          </p>
+        </details>
+      </section>
+      <section class="about wrap" id="about">
+        <div>
+          <p class="label"><i></i> About me</p>
+          <h2>From the bench<br />to the field<span>.</span></h2>
         </div>
-      </article>
-
-      <article class="case w5">
-        <!-- TODO (Graham): add OcuGate images (product photos, app screens). Then replace this info tile
-             with <div class="shot"><img ...></div> like the cards above. -->
-        <div class="shot shot-info"><span class="badge live">On the App Store</span>
-          <img src="img/ocugate-icon-168.webp" srcset="img/ocugate-icon-168.webp 168w" sizes="84px" decoding="async" width="168" height="168" loading="lazy" alt="OcuGate app icon: a gate under a cellular signal">
+        <div class="bio">
+          <p>
+            I’m an engineer in Austin. I started OcuTrap in 2020 and have worked on everything from the
+            motorized door to the mobile app that shows what’s inside.
+          </p>
+          <p>
+            My path into connected hardware started with aerial imaging. At Texas A&amp;M I tested how adding
+            helium lift changed a quadcopter’s flight. I still like projects that put an idea into my hands
+            and give me a way to test it.
+          </p>
+          <dl>
+            <div>
+              <dt>Texas A&amp;M University</dt>
+              <dd>MS, Engineering Technology · 2023</dd>
+            </div>
+            <div>
+              <dt>Lehigh University</dt>
+              <dd>BS, Industrial &amp; Systems Engineering · 2020</dd>
+            </div>
+            <div>
+              <dt>FAA Part 107</dt>
+              <dd>Remote Pilot Certificate · 2022</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer class="contact" id="contact">
+      <div class="wrap">
+        <p class="label"><i></i> Contact</p>
+        <h2>Get in touch<span>.</span></h2>
+        <a class="email" href="mailto:grahampatterson14@gmail.com">grahampatterson14@<wbr />gmail.com ↗</a>
+        <div class="footline">
+          <span>Graham Patterson · Austin, TX</span>
           <div>
-            <strong>OcuGate for iPhone</strong>
-            <ul>
-              <li>Open and close the gate</li>
-              <li>Battery and cell signal</li>
-              <li>Temperature</li>
-              <li>Users and shared access</li>
-              <li>Multiple gates</li>
-            </ul>
+            <a href="https://github.com/grahamPatico">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn ↗</a>
           </div>
         </div>
-        <div class="case-text">
-          <p class="kind">OcuGate</p>
-          <h3><a href="https://apps.apple.com/us/app/ocugate/id1571187146">OcuGate app</a></h3>
-          <p>Cellular gate controller with an iPhone app. Open, close and share access from anywhere there is cell signal. On the App Store since 2023.</p>
-          <ul class="layers" data-layers="fw radio app" aria-label="Layers"></ul>
-          <p class="case-links"><a href="https://apps.apple.com/us/app/ocugate/id1571187146">App Store</a><a href="https://ocugate.com">ocugate.com</a></p>
-        </div>
-      </article>
-
-      <article class="case w5">
-        <div class="shot"><span class="badge design">In design</span><a class="shot-link" href="https://tailsafe.vercel.app" tabindex="-1" aria-hidden="true"><img src="img/tailsafe-1400.webp" srcset="img/tailsafe-480.webp 480w, img/tailsafe-800.webp 800w, img/tailsafe-1400.webp 1400w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1400" height="875" loading="lazy" alt="Two TailSafe rear bike lights glowing red in the dark"></a></div>
-        <div class="case-text">
-          <p class="kind">Side project</p>
-          <h3><a href="https://tailsafe.vercel.app">TailSafe</a></h3>
-          <p>Rear bike light with GPS and a cellular tracker inside. Production design and first prototype board done, nothing built yet.</p>
-          <ul class="layers" data-layers="mech board fw radio" aria-label="Layers"></ul>
-          <p class="case-links"><a href="https://tailsafe.vercel.app">tailsafe.vercel.app</a></p>
-        </div>
-      </article>
-      <article class="case w7">
-        <div class="shot"><span class="badge">Research, 2023</span><img src="img/quad-flight-1222.webp" srcset="img/quad-flight-480.webp 480w, img/quad-flight-800.webp 800w, img/quad-flight-1222.webp 1222w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="1222" height="763" loading="lazy" alt="Research quadcopter hovering against a blue sky"></div>
-        <div class="case-text">
-          <p class="kind">Texas A&amp;M, master's research</p>
-          <h3>Helium-assisted quadcopter</h3>
-          <p>Added helium lift to a quadcopter to make it more stable in flight. Tested materials, balloon shapes and flight performance. MS Engineering Technology, Mechatronics and IoT, 2023.</p>
-          <ul class="layers" data-layers="mech" aria-label="Layers"></ul>
-        </div>
-      </article>
-      <article class="case case-lead flip">
-        <div class="shot"><span class="badge">Senior project, 2016</span><img src="img/golf-stress-800.webp" srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w" sizes="(max-width: 360px) calc(100vw - 32px), (max-width: 720px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 40px), 520px" decoding="async" width="800" height="500" loading="lazy" alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red"></div>
-        <div class="case-text">
-          <p class="kind">High school senior project</p>
-          <h3>Golf course drone imaging</h3>
-          <p>Water is one of a golf course's biggest bills. Flew a drone with a near-infrared camera over a course, stitched the photos into maps and used NDVI to find over- and under-watered grass.</p>
-          <div class="views" role="group" aria-label="Golf course maps">
-            <button type="button" aria-pressed="true" data-shot="img/golf-stress-800.webp" data-srcset="img/golf-stress-480.webp 480w, img/golf-stress-800.webp 800w" data-width="800" data-height="500" data-alt="NDVI map of golf course turf, healthy grass in green and stressed grass in red">Stress map</button>
-            <button type="button" aria-pressed="false" data-shot="img/golf-ndvi-567.webp" data-srcset="img/golf-ndvi-480.webp 480w, img/golf-ndvi-567.webp 567w" data-width="567" data-height="354" data-alt="NDVI map of a full golf hole, mostly red with green tree lines">Full hole</button>
-            <button type="button" aria-pressed="false" data-shot="img/golf-ortho-1280.webp" data-srcset="img/golf-ortho-480.webp 480w, img/golf-ortho-800.webp 800w, img/golf-ortho-1280.webp 1280w" data-width="1280" data-height="800" data-alt="Stitched aerial photo of a golf course fairway and trees">Aerial photo</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="sec" id="log">
-    <div class="sec-head">
-      <h2 id="log-heading" tabindex="-1">Build log</h2>
-      <p class="sec-note" id="log-count" aria-live="polite">20 entries, 2016 to now</p>
-    </div>
-
-    <div class="filters">
-      <div class="fgroup" role="group" aria-label="Filter by kind">
-        <span>Show</span>
-        <button type="button" class="chip" data-set-kind="all" aria-pressed="true">Everything</button>
-        <button type="button" class="chip" data-set-kind="ocutrap" aria-pressed="false">OcuTrap</button>
-        <button type="button" class="chip" data-set-kind="side" aria-pressed="false">Side projects</button>
-        <button type="button" class="chip" data-set-kind="school" aria-pressed="false">School</button>
       </div>
-      <div class="fgroup" role="group" aria-label="Filter by layer">
-        <span>Layer</span>
-        <button type="button" class="chip" data-set-layer="any" aria-pressed="true">Any</button>
-        <button type="button" class="chip" data-set-layer="app" aria-pressed="false">App</button>
-        <button type="button" class="chip" data-set-layer="cloud" aria-pressed="false">Cloud</button>
-        <button type="button" class="chip" data-set-layer="radio" aria-pressed="false">Radio</button>
-        <button type="button" class="chip" data-set-layer="fw" aria-pressed="false">Firmware</button>
-        <button type="button" class="chip" data-set-layer="board" aria-pressed="false">Board</button>
-        <button type="button" class="chip" data-set-layer="mech" aria-pressed="false">Mechanical</button>
-      </div>
-    </div>
-
-    <ol class="log" id="log-list">
-      <li data-kind="school" data-layers=""><div class="row">
-        <span class="rev">A</span><span class="yr">2016</span>
-        <h3>Golf course drone imaging</h3>
-        <p>High school senior project. Near-infrared drone maps and NDVI to find stressed, over- and under-watered grass.</p>
-        <span class="lay"></span>
-        <span class="st">school</span>
-      </div></li>
-      <li data-kind="side" data-layers="fw"><div class="row">
-        <span class="rev">B</span><span class="yr">2020</span>
-        <h3>Camera experiments</h3>
-        <p>Camera modules, images off tiny boards.</p>
-        <span class="lay">Firmware</span>
-        <a class="go" href="https://github.com/grahamPatico/micropython-ov2640-Pycom">GitHub</a>
-      </div></li>
-      <li data-kind="ocutrap" data-layers=""><div class="row">
-        <span class="rev">C</span><span class="yr">2020</span>
-        <h3>OcuTrap, the idea</h3>
-        <p>Traps don't report. Build one that does.</p>
-        <span class="lay"></span>
-        <a class="go" href="https://ocutrap.com">ocutrap.com</a>
-      </div></li>
-      <li data-kind="side" data-layers="app"><div class="row">
-        <span class="rev">D</span><span class="yr">2020</span>
-        <h3>Xmas Tree Sizer</h3>
-        <p>iPhone AR app. See a Christmas tree at different heights in your room before you buy one.</p>
-        <span class="lay">App</span>
-        <a class="go" href="https://apps.apple.com/us/app/xmas-tree-sizer/id1545536375">App Store</a>
-      </div></li>
-      <li data-kind="school" data-layers=""><div class="row">
-        <span class="rev">E</span><span class="yr">2020</span>
-        <h3>Lehigh University</h3>
-        <p>BS Industrial and Systems Engineering.</p>
-        <span class="lay"></span>
-        <span class="st">degree</span>
-      </div></li>
-      <li data-kind="ocutrap" data-layers="fw radio"><div class="row">
-        <span class="rev">F</span><span class="yr">2021</span>
-        <h3>Prototypes</h3>
-        <p>Dev boards, first cellular captures, duct tape.</p>
-        <span class="lay">Firmware, Radio</span>
-        <span class="st">bench</span>
-      </div></li>
-      <li data-kind="side" data-layers="mech fw radio"><div class="row">
-        <span class="rev">G</span><span class="yr">2022</span>
-        <h3>OcuRover</h3>
-        <p>Remote rover platform. Multiple iterations, cameras, motors, radios.</p>
-        <span class="lay">Mechanical, Firmware, Radio</span>
-        <span class="st">private</span>
-      </div></li>
-      <li data-kind="school" data-layers=""><div class="row">
-        <span class="rev">H</span><span class="yr">2022</span>
-        <h3>FAA Part 107</h3>
-        <p>Remote Pilot Certificate. Licensed to fly small drones commercially.</p>
-        <span class="lay"></span>
-        <span class="st">certified</span>
-      </div></li>
-      <li data-kind="school" data-layers="mech"><div class="row">
-        <span class="rev">I</span><span class="yr">2023</span>
-        <h3>Helium-assisted quadcopter</h3>
-        <p>Master's research at Texas A&amp;M. Helium lift for a steadier quadcopter. Materials, balloon shapes, flight tests.</p>
-        <span class="lay">Mechanical</span>
-        <span class="st">research</span>
-      </div></li>
-      <li data-kind="school" data-layers=""><div class="row">
-        <span class="rev">J</span><span class="yr">2023</span>
-        <h3>Texas A&amp;M University</h3>
-        <p>MS Engineering Technology, Mechatronics and IoT.</p>
-        <span class="lay"></span>
-        <span class="st">degree</span>
-      </div></li>
-      <li data-kind="side" data-layers="fw"><div class="row">
-        <span class="rev">K</span><span class="yr"></span>
-        <h3>Weather station</h3>
-        <p>Environmental sensing, logging, reporting.</p>
-        <span class="lay">Firmware</span>
-        <span class="st">personal</span>
-      </div></li>
-      <li data-kind="side" data-layers="fw radio app"><div class="row">
-        <span class="rev">L</span><span class="yr">2023</span>
-        <h3>OcuGate</h3>
-        <p>Cellular gate controller with an iPhone app. Open, close and share access from anywhere.</p>
-        <span class="lay">Firmware, Radio, App</span>
-        <a class="go" href="https://apps.apple.com/us/app/ocugate/id1571187146">App Store</a>
-      </div></li>
-      <li data-kind="ocutrap" data-layers="mech board fw radio"><div class="row">
-        <span class="rev">M</span><span class="yr"></span>
-        <h3>R1, production trap</h3>
-        <p>Custom PCB, motorized door, ToF capture detection, OTA fleet updates. Ships today.</p>
-        <span class="lay">Mechanical, Board, Firmware, Radio</span>
-        <a class="go" href="https://ocutrap.com">ocutrap.com</a>
-      </div></li>
-      <li data-kind="ocutrap" data-layers="board fw radio"><div class="row">
-        <span class="rev">N</span><span class="yr"></span>
-        <h3>OcuCam</h3>
-        <p>In-house camera module. Images over cellular from nowhere.</p>
-        <span class="lay">Board, Firmware, Radio</span>
-        <span class="st">shipped</span>
-      </div></li>
-      <li data-kind="ocutrap" data-layers="cloud"><div class="row">
-        <span class="rev">O</span><span class="yr"></span>
-        <h3>Image recognition</h3>
-        <p>Species detection on every capture. Raccoon vs possum, automatically.</p>
-        <span class="lay">Cloud</span>
-        <span class="st">shipped</span>
-      </div></li>
-      <li data-kind="ocutrap" data-layers="cloud app"><div class="row">
-        <span class="rev">P</span><span class="yr"></span>
-        <h3>OcuTrap platform</h3>
-        <p>Real-time web and mobile app on Convex. Fleet ops, analytics, billing, storefront.</p>
-        <span class="lay">Cloud, App</span>
-        <a class="go" href="https://ocutrap.com">ocutrap.com</a>
-      </div></li>
-      <li data-kind="side" data-layers="cloud app"><div class="row">
-        <span class="rev">Q</span><span class="yr">2026</span>
-        <h3>Fabware</h3>
-        <p>Describe a part, get a manufacturable DXF + McMaster-Carr BOM.</p>
-        <span class="lay">Cloud, App</span>
-        <a class="go" href="https://fab-ware.com">fab-ware.com</a>
-      </div></li>
-      <li data-kind="side" data-layers="app"><div class="row">
-        <span class="rev">R</span><span class="yr">2026</span>
-        <h3>HeicDrop</h3>
-        <p>macOS menu bar image converter. One Swift file, zero dependencies.</p>
-        <span class="lay">App</span>
-        <a class="go" href="https://github.com/grahamPatico/HeicDrop">GitHub</a>
-      </div></li>
-      <li data-kind="ocutrap" data-layers="board radio"><div class="row">
-        <span class="rev">S</span><span class="yr">2026</span>
-        <h3>X1, next generation</h3>
-        <p>New radio architecture, designed in KiCad. On the bench now.</p>
-        <span class="lay">Board, Radio</span>
-        <span class="st">in design</span>
-      </div></li>
-      <li data-kind="side" data-layers="mech board fw radio"><div class="row">
-        <span class="rev">T</span><span class="yr">2026</span>
-        <h3>TailSafe</h3>
-        <p>Rear bike light that is also a GPS and cellular tracker. Designed, not built yet.</p>
-        <span class="lay">Mechanical, Board, Firmware, Radio</span>
-        <a class="go" href="https://tailsafe.vercel.app">site</a>
-      </div></li>
-    </ol>
-    <p class="log-empty" id="log-empty" hidden>Nothing in the log matches both filters. <button type="button" id="log-clear">Clear filters</button></p>
-  </section>
-
-  <section class="sec" id="about">
-    <div class="sec-head"><h2>About</h2></div>
-    <div class="about">
-      <div class="about-body">
-        <p>Founder and engineer at OcuTrap since 2020. Traps don't report, so I built one that does: the board, the firmware, the cellular link, the cloud and the apps. Outside OcuTrap I build small tools and hardware projects. Most of them are in the build log.</p>
-        <p>MS Engineering Technology, Texas A&amp;M (2023), with master's research on helium-assisted quadcopters. BS Industrial and Systems Engineering, Lehigh (2020). FAA Part 107 drone pilot since 2022.</p>
-        <dl class="tools-table">
-          <div><dt>Firmware</dt><dd>Embedded C/C++, Particle, OTA, I2C/SPI/UART, cellular, power</dd></div>
-          <div><dt>Hardware</dt><dd>KiCad, PCB layout, Fusion 360, sensors, motor control, DFM, batteries</dd></div>
-          <div><dt>Software</dt><dd>TypeScript, React, React Native, Convex, Node, Python, Swift</dd></div>
-          <div><dt>Product</dt><dd>Vision pipelines, Shopify, fleet ops, analytics, CI/CD, everything else</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="contact">
-    <div class="sec-head"><h2>Contact</h2></div>
-    <div class="board-panel">
-      <p class="lead">Building connected hardware, or need someone who can take one from board to app? Email me.</p>
-      <a class="mail" href="mailto:grahampatterson14@gmail.com">grahampatterson14@<wbr>gmail.com</a>
-      <p class="elsewhere">
-        <a href="https://github.com/grahamPatico">GitHub</a>
-        <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn</a>
-        <a href="https://ocutrap.com">ocutrap.com</a>
-      </p>
-      <p class="silk" aria-hidden="true">GP-01 REV U</p>
-    </div>
-  </section>
-  </main>
-
-  <footer>Graham Patterson, 2026</footer>
-
-</div>
-
-<script>
-  // Build log filters. The page reads fine with this off: every entry just stays visible.
-  (() => {
-    const rows = [...document.querySelectorAll("#log-list > li")];
-    const count = document.getElementById("log-count");
-    const empty = document.getElementById("log-empty");
-    const state = { kind: "all", layer: "any" };
-    const layersOf = (li) => li.dataset.layers.split(" ").filter(Boolean);
-
-    const NAMES = { app: "App", cloud: "Cloud", radio: "Radio", fw: "Firmware", board: "Board", mech: "Mechanical" };
-    const swatches = (keys, tag = "li") => keys.map((k) => `<${tag}><span class="sw sw-${k}" aria-hidden="true"></span>${NAMES[k]}</${tag}>`).join("");
-    for (const ul of document.querySelectorAll("ul.layers[data-layers]")) ul.innerHTML = swatches(ul.dataset.layers.split(" "));
-    for (const li of rows) {
-      const lay = li.querySelector(".lay");
-      if (lay && layersOf(li).length) lay.innerHTML = `<span class="layers">${swatches(layersOf(li), "span")}</span>`;
-    }
-
-    // parts list quantities come from the log itself, so they cannot drift
-    for (const el of document.querySelectorAll("[data-count]")) {
-      el.textContent = rows.filter((li) => layersOf(li).includes(el.dataset.count)).length;
-    }
-
-    const apply = () => {
-      let shown = 0;
-      for (const li of rows) {
-        const ok = (state.kind === "all" || li.dataset.kind === state.kind) &&
-                   (state.layer === "any" || layersOf(li).includes(state.layer));
-        li.hidden = !ok;
-        if (ok) shown++;
-      }
-      count.textContent = shown === rows.length
-        ? `${shown} entries, 2016 to now`
-        : `${shown} of ${rows.length} entries`;
-      empty.hidden = shown > 0;
-      for (const b of document.querySelectorAll("[data-set-kind]")) b.setAttribute("aria-pressed", b.dataset.setKind === state.kind);
-      for (const b of document.querySelectorAll("[data-set-layer]")) b.setAttribute("aria-pressed", b.dataset.setLayer === state.layer);
-      for (const p of document.querySelectorAll(".plate")) p.classList.toggle("on", p.dataset.layer === state.layer);
-    };
-
-    for (const b of document.querySelectorAll("[data-set-kind]")) {
-      b.addEventListener("click", () => { state.kind = b.dataset.setKind; apply(); });
-    }
-    for (const b of document.querySelectorAll("[data-set-layer]")) {
-      b.addEventListener("click", () => {
-        const next = b.dataset.setLayer;
-        state.layer = state.layer === next ? "any" : next;   // second press clears
-        apply();
-        if ("jump" in b.dataset && state.layer !== "any") {
-          document.getElementById("log-heading").focus({ preventScroll: true });
-          document.getElementById("log").scrollIntoView();
-        }
-      });
-    }
-    document.getElementById("log-clear").addEventListener("click", () => {
-      state.kind = "all"; state.layer = "any"; apply();
-      document.querySelector('[data-set-kind="all"]').focus({ preventScroll: true });
-    });
-
-    // hovering or focusing a layer lifts its plate; hovering a plate lights its row; clicking a plate filters
-    const partBtn = (layer) => document.querySelector(`.parts [data-set-layer="${layer}"]`);
-    const plateEl = (layer) => document.querySelector(`.plate[data-layer="${layer}"]`);
-    const peek = (layer, on) => { plateEl(layer)?.classList.toggle("peek", on); partBtn(layer)?.classList.toggle("peek", on); };
-    for (const b of document.querySelectorAll(".parts [data-set-layer]")) {
-      const l = b.dataset.setLayer;
-      for (const [ev, on] of [["mouseenter", true], ["mouseleave", false], ["focus", true], ["blur", false]]) b.addEventListener(ev, () => peek(l, on));
-    }
-    for (const p of document.querySelectorAll(".plate")) {
-      const l = p.dataset.layer;
-      p.addEventListener("mouseenter", () => peek(l, true));
-      p.addEventListener("mouseleave", () => peek(l, false));
-      p.addEventListener("click", () => partBtn(l)?.click());
-    }
-
-    // screen switchers: each .views group swaps the image in its own card
-    for (const group of document.querySelectorAll(".views")) {
-      const shot = group.closest(".case").querySelector(".shot img");
-      const views = [...group.querySelectorAll("[data-shot]")];
-      for (const b of views) {
-        b.addEventListener("click", () => {
-          shot.srcset = b.dataset.srcset;
-          shot.src = b.dataset.shot;
-          shot.width = Number(b.dataset.width);
-          shot.height = Number(b.dataset.height);
-          shot.alt = b.dataset.alt;
-          for (const v of views) v.setAttribute("aria-pressed", v === b);
-        });
-      }
-    }
-  })();
-</script>
-</body>
+    </footer>
+  </body>
 </html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taskline | Graham Patterson</title>
+    <meta
+      name="description"
+      content="A project workspace where agents stage work and people close it. Explore the design and try a sample review."
+    />
+    <meta property="og:title" content="Taskline | Graham Patterson" />
+    <meta
+      property="og:description"
+      content="A project workspace where agents stage work and people close it. Explore the design and try a sample review."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://graham-patterson.vercel.app/taskline.html" />
+    <meta property="og:image" content="https://graham-patterson.vercel.app/img/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta
+      property="og:image:alt"
+      content="Graham Patterson. Hardware, firmware and software. Founder of OcuTrap."
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Graham Patterson. Hardware, firmware and software. Founder of OcuTrap."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://graham-patterson.vercel.app/taskline.html" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="portfolio.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast wrap">
+      <a class="nameplate" href="index.html#top"
+        ><img src="mark.svg" alt="" width="36" height="36" /> Graham Patterson</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a><a href="index.html#log">Build log</a
+        ><a href="index.html#about">About</a
+        ><a class="contact-nav" href="index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main class="study wrap" id="main" tabindex="-1">
+      <a class="back" href="index.html#work">← Selected work</a>
+      <section class="study-intro">
+        <div>
+          <p class="label"><i></i> Product software</p>
+          <h1>Taskline<span>.</span></h1>
+          <p class="study-lede">Who decides when the work is done?</p>
+          <p>
+            I built Taskline for teams where people and AI agents share projects. An agent can prepare a
+            change and attach evidence. Someone on the team owns the final call.
+          </p>
+          <a class="button" href="https://taskline-site.vercel.app/"
+            >Visit Taskline <b aria-hidden="true">↗</b></a
+          >
+        </div>
+        <img
+          class="study-art"
+          src="img/taskline-finish.webp"
+          width="930"
+          height="620"
+          alt="Taskline’s blue folded checkmark above the finish line"
+        />
+      </section>
+      <section class="study-block">
+        <div>
+          <p class="label"><i></i> Interaction design</p>
+          <h2>The last<br />handoff<span>.</span></h2>
+          <p>
+            A completed change can still be waiting for a bench test. Taskline gives the reviewer an explicit
+            action and keeps the evidence with the decision.
+          </p>
+        </div>
+        <div class="demo">
+          <div class="demo-bar">
+            <img src="img/taskline-logo.svg" alt="Taskline" width="102" height="25" /><small
+              >Interactive example</small
+            >
+          </div>
+          <div class="demo-body">
+            <p class="label" id="review-status">Ready for review</p>
+            <h3>Check the setup guide</h3>
+            <p>
+              The agent updated the setup steps. Open the sample evidence and decide whether to close the
+              task.
+            </p>
+            <details id="evidence">
+              <summary>Review sample evidence</summary>
+              <p>
+                The revised guide puts the power check before pairing and adds the expected status light
+                beside each step.
+              </p>
+            </details>
+            <div class="demo-action" hidden>
+              <button class="button" id="close-task" type="button">
+                Confirm and close <b aria-hidden="true">✓</b>
+              </button>
+            </div>
+            <p id="receipt" role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section class="study-block">
+        <div>
+          <p class="label"><i></i> Product decisions</p>
+          <h2>Inside the<br />workspace<span>.</span></h2>
+        </div>
+        <dl class="decisions">
+          <div>
+            <dt>Three tasks for today</dt>
+            <dd>
+              Adding a fourth means choosing which existing task to move. The trade-off is visible when the
+              decision is made.
+            </dd>
+          </div>
+          <div>
+            <dt>A limit on review</dt>
+            <dd>
+              Agents pause when the review queue fills, giving the person responsible time to check what has
+              already arrived.
+            </dd>
+          </div>
+          <div>
+            <dt>One fact in several places</dt>
+            <dd>
+              A warranty term can feed a support draft and a help page. Updating the underlying fact keeps
+              both references in step.
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer class="contact" id="contact">
+      <div class="wrap">
+        <p class="label"><i></i> Contact</p>
+        <h2>Get in touch<span>.</span></h2>
+        <a class="email" href="mailto:grahampatterson14@gmail.com">grahampatterson14@<wbr />gmail.com ↗</a>
+        <div class="footline">
+          <span>Graham Patterson · Austin, TX</span>
+          <div>
+            <a href="https://github.com/grahamPatico">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
