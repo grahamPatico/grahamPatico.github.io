@@ -117,6 +117,9 @@ def service_page(r):
         evidence.append('<div><p class="kicker">An engagement to explore</p><h2>'
                         + link(case["title"], case["slug"], "case-title") + '</h2><p>'
                         + E(case["excerpt"]) + '</p>' + link("Read the case study", case["slug"]) + '</div>')
+    for slug in r.get("additional_examples", []):
+        case = BY_SLUG[slug]
+        evidence.append('<div><p class="kicker">Related engagement</p>' + link(case["brief_link"], slug) + '</div>')
     if r.get("advisor"):
         person = BY_SLUG[r["advisor"]]
         photo = portrait_path(person)
@@ -217,8 +220,32 @@ def homepage():
                                             name=E(name), role=E(advisor["role"])))
     case_slug = "case-study/arandell"
     case_link = route(case_slug) if case_slug in ROUTES else "https://harneypartners.com/case-study/arandell/"
-    main = render_template("home.html", headline_a=E(SITE["headline"][0]), headline_b=E(SITE["headline"][1]), intro=E(SITE["introduction"]), practice_heading=E(SITE["practice_heading"]), practice_intro=E(SITE["practice_intro"]), practices=practices, case_link=case_link, leaders="".join(leaders), insights="".join(card(r, True) for r in BY_TYPE["insight"][:3]), contact_band=contact_band())
+    selected_briefs = []
+    for slug in SITE["selected_briefs"]:
+        case = BY_SLUG[slug]
+        selected_briefs.append('<a href="' + route(slug) + '"><span class="kicker">' + E(case["category"])
+                               + '</span><span class="brief-label">' + E(case["brief_link"]) + '</span></a>')
+    main = render_template("home.html", selected_briefs="".join(selected_briefs), headline_a=E(SITE["headline"][0]), headline_b=E(SITE["headline"][1]), intro=E(SITE["introduction"]), practice_heading=E(SITE["practice_heading"]), practice_intro=E(SITE["practice_intro"]), practices=practices, case_link=case_link, leaders="".join(leaders), insights="".join(card(r, True) for r in BY_TYPE["insight"][:3]), contact_band=contact_band())
     page("", "Independent corporate advisory", SITE["introduction"], main)
+
+
+def engagement_brief(case, service):
+    advisor = BY_SLUG[service["advisor"]]
+    photo = portrait_path(advisor)
+    actions = []
+    if advisor.get("email"):
+        actions.append(f'<a class="button" href="mailto:{E(advisor["email"])}">Email {E(advisor["title"].split()[0])}</a>')
+    if advisor.get("phone"):
+        digits = re.sub(r"\D", "", advisor["phone"])
+        number = "+1" + digits if len(digits) == 10 else digits
+        actions.append(f'<a class="text-link" href="tel:{number}">{E(advisor["phone"])}</a>')
+    html = render_template("engagement-brief.html", headline=E(case["brief_headline"]),
+                           category=E(case["category"]), client=E(case["title"]), body=case["body"],
+                           source=E(case["source"]), practice=link(service["title"], service["slug"], "case-title"),
+                           advisor=E(advisor["title"]), role=E(advisor["role"]), actions="".join(actions),
+                           profile=link("Read the advisor’s profile", advisor["slug"]),
+                           photo=f'<img src="{E(photo)}" alt="">' if photo else "")
+    page(case["slug"], case["brief_headline"], case["excerpt"], html)
 
 
 def article(r):
@@ -233,7 +260,9 @@ def article(r):
         return service_page(r)
     if kind == "case":
         for service in BY_TYPE["service"]:
-            if service.get("example") == r["slug"]:
+            if r["slug"] in [service.get("example"), *service.get("additional_examples", [])]:
+                if r.get("brief_headline"):
+                    return engagement_brief(r, service)
                 aside += link(service["title"], service["slug"])
                 aside += link("Discuss a similar situation", "contact", "button")
     if kind == "case" and "automotive" in r["slug"]:

@@ -57,3 +57,5 @@ python3 scripts/publish_folder.py public-build https://graham-patterson.vercel.a
 ```
 
 Each service record includes the visitor situation shown in the services directory. Optional `example` and `advisor` fields reference existing slugs. The build uses these references for case-study links and related advisor profiles. Featuring an advisor signals relevant experience and makes no claim that the advisor led that case.
+
+Highlighted engagements use the case record’s `brief_headline` and `brief_link`. Select homepage cases in `data/site.json`; link each to its practice via the service record’s `example` or `additional_examples`. The case page reads the practice advisor’s current contact details from the advisor profile.

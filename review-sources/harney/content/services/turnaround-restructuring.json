@@ -9,5 +9,8 @@
   "order": 68,
   "situation": "Cash is tight and lenders need a recovery plan.",
   "example": "case-study/lutheran-social-services",
-  "advisor": "team-member/james-harney-ctp"
+  "advisor": "team-member/james-harney-ctp",
+  "additional_examples": [
+    "case-study/70mm-last-mile-courier-business"
+  ]
 }
