@@ -29,5 +29,6 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "node -e 'const assert=require(\"node:assert/strict\");(async()=>{for (const path of [\"/harney\",\"/harney/about\",\"/harney/assets/images/harney-advisory.jpg\",\"/\"]){const r=await fetch(\"https://graham-patterson.vercel.app\"+path,{redirect:\"error\",signal:AbortSignal.timeout(15000)});const tag=r.headers.get(\"x-robots-tag\")||\"\";console.log(path,r.status,tag);assert.equal(r.status,200);if(path===\"/\")assert(!tag.includes(\"noindex\"));else assert.equal(tag,\"noindex, nofollow, noimageindex\");if(path.endsWith(\".jpg\"))assert(r.headers.get(\"content-type\").startsWith(\"image/jpeg\"));else if(path!==\"/\")assert((await r.text()).includes('\\''name=\"robots\" content=\"noindex,nofollow\"'\\''));}})().catch(err=>{console.error(err);process.exit(1)})'"
 }
