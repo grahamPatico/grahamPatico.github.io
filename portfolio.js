@@ -46,7 +46,8 @@ for (const group of document.querySelectorAll(".views")) {
 
 const historyPanel = document.querySelector(".history");
 if (historyPanel) {
-  const rows = [...historyPanel.querySelectorAll("#log-list > li")];
+  const periods = historyPanel.querySelectorAll(".period");
+  const rows = historyPanel.querySelectorAll("li[data-kind]");
   const groups = ["kind", "layer"];
   const filters = { kind: "all", layer: "any" };
   function filterRows() {
@@ -57,8 +58,11 @@ if (historyPanel) {
       row.hidden = !(kindMatches && layerMatches);
       if (!row.hidden) visible++;
     }
+    for (const period of periods) {
+      period.hidden = !period.querySelector("li:not([hidden])");
+    }
     document.querySelector("#log-count").textContent =
-      visible === rows.length ? `${visible} entries, 2016 to now` : `${visible} of ${rows.length} entries`;
+      visible === rows.length ? `${visible} entries · 2016 to present` : `${visible} of ${rows.length} entries`;
     document.querySelector("#log-empty").hidden = visible > 0;
     for (const group of groups) {
       const attribute = "data-set-" + group;
@@ -83,16 +87,6 @@ if (historyPanel) {
     filterRows();
     historyPanel.querySelector('[data-set-kind="all"]').focus();
   });
-  for (const link of document.querySelectorAll('a[href="#log"]')) {
-    link.addEventListener("click", () => {
-      historyPanel.open = true;
-    });
-  }
-  function openLogFromHash() {
-    if (location.hash === "#log") historyPanel.open = true;
-  }
-  window.addEventListener("hashchange", openLogFromHash);
-  openLogFromHash();
   filterRows();
 }
 
