@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/taskline", "destination": "/tasker", "permanent": true },
+    { "source": "/taskline.html", "destination": "/tasker", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/img/(.*)",
