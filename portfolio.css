@@ -81,13 +81,13 @@ h1,
 h2,
 h3 {
   line-height: 1.03;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
 }
 h1,
 h2,
 .project h3,
 .subhead,
-.demo h3 {
+.demo h2 {
   font-family: Condensed, "Arial Narrow", sans-serif;
 }
 .wrap {
@@ -195,7 +195,7 @@ small,
 h1 {
   font-size: clamp(76px, 8.7vw, 145px);
   line-height: 0.86;
-  letter-spacing: -0.066em;
+  letter-spacing: -0.04em;
 }
 .hero h1 {
   margin-block: 22px 26px;
@@ -211,7 +211,7 @@ h2 span {
 }
 .lede,
 .project-copy > p:not(.label),
-.study-intro p:not(.label),
+.study-copy p:not(.label, .study-lede),
 .study-block > div > p:not(.label),
 .decisions dd,
 .bio p + p {
@@ -221,6 +221,16 @@ h2 span {
   margin: 9px 0 24px;
   font-size: clamp(16px, 1.3vw, 20px);
   max-width: 42ch;
+}
+.lede a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 1px;
+}
+.lede a:hover,
+.back:hover {
+  color: var(--orange);
 }
 .button {
   display: inline-flex;
@@ -241,8 +251,22 @@ h2 span {
   font-size: 18px;
   line-height: 1;
 }
-.button:hover {
-  background: #42483e;
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: #42483e;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .secondary,
+  .arrows button,
+  .views button,
+  .chip {
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  :is(.button, .secondary, .arrows button, .views button, .chip):active:not(:focus-visible) {
+    transform: scale(0.97);
+  }
 }
 .viewer {
   background: var(--ink);
@@ -384,8 +408,11 @@ h2 {
 .art {
   object-position: 50% 54%;
 }
+.task-art:focus-visible {
+  outline-offset: -4px;
+}
 .wordmark {
-  width: clamp(100px, 12vw, 180px);
+  width: clamp(88px, 10.5vw, 155px);
   position: absolute;
   left: 6%;
   top: 13%;
@@ -653,71 +680,137 @@ details[open] > summary .expand:before {
 }
 .study-intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7%;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 6%;
   align-items: center;
-  margin: 45px 0 60px;
+  margin: clamp(28px, 3vw, 52px) 0 clamp(46px, 5vw, 80px);
 }
 .study-intro h1 {
   margin: 18px 0;
 }
-.study-intro .study-lede {
+.study-copy .study-lede {
   font: 700 clamp(23px, 2.4vw, 38px)/1.12 Condensed;
-  color: var(--ink) !important;
+  color: var(--ink);
   margin: 20px 0 12px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-.study-intro .button {
+.study-copy .button {
   margin-top: 22px;
 }
-.study-art {
-  border-radius: 5px;
+.review-stage {
+  min-width: 0;
+  padding: clamp(18px, 3.2vw, 52px);
+  border-radius: 6px;
+  background-color: #dbe8fa;
+  background-image: radial-gradient(#9cb4d67a 0.85px, transparent 1px);
+  background-size: 15px 15px;
+  background-position: center;
+}
+.review-stage:focus-visible {
+  outline: 3px solid #2066c3;
+  outline-offset: 4px;
 }
 .demo {
-  border: 1px solid #c2cbe0;
+  --blue: #1756bd;
+  --pad: clamp(20px, 2.2vw, 32px);
+  border: 1px solid #bdcde7;
   background: white;
-  border-radius: 7px;
-  align-self: start;
+  color: #14233e;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px #18478c15, 0 2px 4px #18478c0f;
 }
 .demo-bar {
   justify-content: space-between;
-  gap: 12px;
-  padding: 15px 20px;
-  background: #e6edfa;
-  border-radius: 7px 7px 0 0;
+  gap: 8px;
+  padding: 16px var(--pad);
+  border-bottom: 1px solid #dde5f1;
+  color: #485e80;
 }
 .demo-body {
-  padding: clamp(18px, 3vw, 44px);
+  padding: var(--pad);
+  font-size: 16px;
+  line-height: 1.45;
 }
-.demo h3 {
-  font-size: clamp(30px, 3vw, 46px);
-  margin: 12px 0;
+.demo h2 {
+  font: 600 clamp(22px, 1.9vw, 30px)/1.15 Plex, sans-serif;
+  letter-spacing: -0.045em;
+  margin: 10px 0 8px;
+  text-wrap: balance;
 }
-.demo .label {
-  color: #234fa2;
+.brief {
+  color: #455875;
+  text-wrap: pretty;
 }
-.demo details {
-  margin: 18px 0;
+#review-status {
+  color: var(--blue);
+  gap: 8px;
 }
-.demo summary {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+#review-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
 }
-.demo details p {
-  margin-top: 10px;
-  padding: 12px;
-  border-left: 3px solid #94aed9;
-  background: #eef3fa;
+[data-state="closed"] #review-status {
+  color: #126346;
 }
-.demo button {
-  background: #204fa1;
+[data-state="returned"] #review-status {
+  color: #994419;
 }
-.demo button b {
-  color: white;
+#evidence {
+  margin: 20px 0;
+  font-size: 15px;
 }
-#receipt:not(:empty) {
-  margin-top: 12px;
-  color: #23533e;
+#evidence > div {
+  padding: 12px 16px;
+  border-radius: 5px;
+  background: #f3f5f8;
+  color: #465571;
+}
+#evidence > div + div {
+  margin-top: 5px;
+  background: #eaf2ff;
+  color: #152d55;
+}
+#evidence dt {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+#evidence div + div dt {
+  color: var(--blue);
+}
+.demo-action {
+  display: grid;
+  grid-template-columns: minmax(0, 158px) minmax(0, 110px);
+  gap: 10px;
+}
+.demo-action button {
+  font: 600 15px/1.35 Plex, sans-serif;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+.demo-action .button {
+  background: var(--blue);
+  justify-content: center;
+}
+.secondary {
+  border: 1px solid #b8c6db;
+}
+@media (hover: hover) and (pointer: fine) {
+  .demo-action .button:hover {
+    background: #104496;
+  }
+  .secondary:hover {
+    background: #f0f5fc;
+  }
+}
+#revision {
+  font-weight: 600;
 }
 .decisions dt {
   font-size: 22px;
@@ -726,7 +819,29 @@ details[open] > summary .expand:before {
 .decisions dd {
   margin: 4px 0 10px;
 }
+@media (max-width: 980px) {
+  .study-intro {
+    gap: 3%;
+    grid-template-columns: 0.82fr 1.18fr;
+  }
+  .review-stage {
+    padding: 16px;
+  }
+  .demo {
+    --pad: 18px;
+  }
+  .demo-action button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}
 @media (max-width: 780px) {
+  .study-intro {
+    grid-template-columns: 1fr;
+  }
+  .study-copy {
+    max-width: 55ch;
+  }
   .hero {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
@@ -791,7 +906,7 @@ details[open] > summary .expand:before {
     gap: 24px;
   }
   .hero h1 {
-    font-size: clamp(70px, 17vw, 105px);
+    font-size: clamp(66px, 17.5vw, 105px);
     margin: 15px 0;
   }
   .lede {
@@ -861,11 +976,6 @@ details[open] > summary .expand:before {
   .study-intro {
     margin: 32px 0;
   }
-  .study-art {
-    max-height: 250px;
-    width: 100%;
-    object-fit: cover;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -890,13 +1000,41 @@ details[open] > summary .expand:before {
 .button {
   width: fit-content;
 }
-.demo-bar img {
-  width: 102px;
-}
 @media (max-width: 440px) {
+  .review-stage {
+    margin-inline: -10px;
+    padding: 10px;
+  }
+  .demo {
+    --pad: 16px;
+  }
+  .demo-bar small {
+    font-size: 10px;
+  }
+  .demo-action {
+    gap: 7px;
+  }
+  .demo-action button {
+    padding-inline: 9px;
+  }
   .section-title {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .mast {
+    gap: 8px;
+  }
+  .mast nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .contact-nav span {
+    margin-left: 2px;
+  }
+  .demo-action {
+    grid-template-columns: 1fr;
   }
 }

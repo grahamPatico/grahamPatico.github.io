@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tasker | Graham Patterson</title>
+    <meta
+      name="description"
+      content="I built Tasker so teams can review what their AI agents do. Compare a sample edit, send it back for changes or close the task."
+    />
+    <meta property="og:title" content="Tasker | Graham Patterson" />
+    <meta
+      property="og:description"
+      content="I built Tasker so teams can review what their AI agents do. Compare a sample edit, send it back for changes or close the task."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://graham-patterson.vercel.app/tasker" />
+    <meta property="og:image" content="https://graham-patterson.vercel.app/img/tasker-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Tasker by Graham Patterson. Who decides when the work is done?" />
+    <meta name="twitter:image:alt" content="Tasker by Graham Patterson. Who decides when the work is done?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://graham-patterson.vercel.app/tasker" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="portfolio.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast wrap">
+      <a class="nameplate" href="index.html#top"
+        ><img src="mark.svg" alt="" width="36" height="36" /> Graham Patterson</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a><a href="index.html#log">Build log</a
+        ><a href="index.html#about">About</a
+        ><a class="contact-nav" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main class="study wrap" id="main" tabindex="-1">
+      <a class="back" href="index.html#work">← Selected work</a>
+      <section class="study-intro" aria-labelledby="project-title">
+        <div class="study-copy">
+          <p class="label"><i></i> Product software · 2026</p>
+          <h1 id="project-title">Tasker<span>.</span></h1>
+          <p class="study-lede">Who decides when the work is done?</p>
+          <p>
+            An AI agent can write a setup guide. Someone still has to try it on a real device.
+            I built Tasker so a team can see what changed, check the evidence and decide whether to close the task.
+          </p>
+          <a class="button" href="https://www.usetaskline.com/">Visit product site <b aria-hidden="true">↗</b></a>
+        </div>
+        <section class="review-stage" id="review" aria-labelledby="sample-title" tabindex="-1">
+          <div class="demo" data-state="ready">
+            <div class="demo-bar">
+              <img src="img/tasker-logo.svg" alt="Tasker" width="87" height="24" />
+              <small>Sample review</small>
+            </div>
+            <div class="demo-body">
+              <p class="label" id="review-status">Ready for review</p>
+              <h2 id="sample-title">Update the setup guide</h2>
+              <p class="brief" id="receipt" role="status" aria-atomic="true">
+                Does the edit explain when to tap Pair and how to tell it worked?
+              </p>
+              <dl id="evidence">
+                <div>
+                  <dt>Original</dt>
+                  <dd>Turn on the sensor and tap Pair.</dd>
+                </div>
+                <div>
+                  <dt id="version">Agent’s edit</dt>
+                  <dd>
+                    Turn on the sensor. When the blue light blinks, tap Pair.
+                    <span id="revision" hidden>A steady green light means the sensor is connected.</span>
+                  </dd>
+                </div>
+              </dl>
+              <div class="demo-action" hidden>
+                <button class="button" id="close-task" type="button">Confirm and close</button>
+                <button class="secondary" id="send-back" type="button">Send back</button>
+              </div>
+              <noscript>
+                A reviewer can send the draft back to explain what happens after pairing, or close the task.
+              </noscript>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="study-block" aria-labelledby="design-title">
+        <div>
+          <p class="label"><i></i> Product decisions</p>
+          <h2 id="design-title">Inside the<br />workspace<span>.</span></h2>
+        </div>
+        <dl class="decisions">
+          <div>
+            <dt>Three tasks for today</dt>
+            <dd>
+              By default, Today holds three tasks. Adding a fourth means choosing which one can wait.
+            </dd>
+          </div>
+          <div>
+            <dt>Room to review</dt>
+            <dd>
+              When the review queue fills up, agents pause before picking up more work.
+              Reviewers can catch up while the changes are still fresh.
+            </dd>
+          </div>
+          <div>
+            <dt>One fact, two places</dt>
+            <dd>
+              A product guide and a support reply can both use the same warranty term.
+              Change that fact once in Company Brain and both references stay in sync.
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer class="contact" id="contact">
+      <div class="wrap">
+        <p class="label"><i></i> Contact</p>
+        <h2>Get in touch<span>.</span></h2>
+        <a class="email" href="mailto:grahampatterson14@gmail.com">grahampatterson14@<wbr />gmail.com ↗</a>
+        <div class="footline">
+          <span>Graham Patterson · Austin, TX</span>
+          <div>
+            <a href="https://github.com/grahamPatico">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/graham-r-patterson">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

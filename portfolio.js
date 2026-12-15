@@ -96,22 +96,58 @@ if (historyPanel) {
   filterRows();
 }
 
-const closeTask = document.querySelector("#close-task");
-if (closeTask) {
-  const evidence = document.querySelector("#evidence");
-  const status = document.querySelector("#review-status");
-  const receipt = document.querySelector("#receipt");
-  const actions = document.querySelector(".demo-action");
-  let closed = false;
-  evidence.addEventListener("toggle", () => {
-    if (evidence.open) actions.hidden = false;
+// The review is a local example. Each action keeps focus on the same button.
+const demo = document.querySelector(".demo");
+if (demo) {
+  const primary = demo.querySelector("#close-task");
+  const secondary = demo.querySelector("#send-back");
+  const revision = demo.querySelector("#revision");
+  const receipt = demo.querySelector("#receipt");
+  const prompt = receipt.textContent.trim();
+  const states = {
+    ready: {
+      status: "Ready for review",
+      message: prompt,
+      primary: "Confirm and close",
+      secondary: "Send back",
+    },
+    returned: {
+      status: "Changes requested",
+      message: "You asked, “How will I know the sensor is connected?”",
+      primary: "See revision",
+      secondary: "Undo",
+    },
+    revised: {
+      status: "Revised for review",
+      message: "The agent added a way to confirm the connection. Is the guide ready now?",
+      primary: "Confirm and close",
+      secondary: "Start over",
+    },
+    closed: {
+      status: "Closed by reviewer",
+      message: "You approved this version and closed the sample task.",
+      primary: "Reopen task",
+      secondary: "Start over",
+    },
+  };
+  function showReview(next) {
+    // Closing keeps the version the reviewer saw, so reopening restores the same draft.
+    if (next !== "closed") revision.hidden = next !== "revised";
+    const state = states[next];
+    demo.dataset.state = next;
+    demo.querySelector("#review-status").textContent = state.status;
+    demo.querySelector("#version").textContent = revision.hidden ? "Agent’s edit" : "Agent’s revision";
+    primary.textContent = state.primary;
+    secondary.textContent = state.secondary;
+    receipt.textContent = state.message;
+  }
+  primary.addEventListener("click", () => {
+    const state = demo.dataset.state;
+    if (state === "closed") showReview(revision.hidden ? "ready" : "revised");
+    else showReview(state === "returned" ? "revised" : "closed");
   });
-  closeTask.addEventListener("click", () => {
-    closed = !closed;
-    status.textContent = closed ? "Closed by reviewer" : "Ready for review";
-    receipt.textContent = closed
-      ? "Review recorded. You confirmed the updated guide and closed the sample task."
-      : "Sample task reopened.";
-    closeTask.textContent = closed ? "Reopen example ↺" : "Confirm and close ✓";
+  secondary.addEventListener("click", () => {
+    showReview(demo.dataset.state === "ready" ? "returned" : "ready");
   });
+  demo.querySelector(".demo-action").hidden = false;
 }
